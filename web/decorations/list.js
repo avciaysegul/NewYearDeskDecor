@@ -9,6 +9,7 @@
   const DD = (root.DeskDecor = root.DeskDecor || {});
 
   DD.decorationList = [
+    'christmas-tree',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
