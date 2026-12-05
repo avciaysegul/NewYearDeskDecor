@@ -21,6 +21,7 @@
     'gift-boxes',
     'christmas-stocking',
     'candle',
+    'kokina',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
