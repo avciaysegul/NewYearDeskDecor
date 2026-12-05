@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not look or work right.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! A screenshot and the steps to reproduce help a lot.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where do you run Ayaz?
+      options:
+        - Lively Wallpaper
+        - Wallpaper Engine
+        - Browser
+    validations:
+      required: true
+  - type: input
+    id: scene
+    attributes:
+      label: Scene and settings
+      placeholder: 'Yayla, palette: Dusk, snow 80, performance mode on'
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Select the scene …
+        2. Click …
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: 'Windows 11, 2560×1440, Intel Iris Xe, Ayaz v1.0.0'
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or video
