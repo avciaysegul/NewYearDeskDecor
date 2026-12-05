@@ -120,6 +120,18 @@
   if (typeof document === 'undefined') return;
 
   /* ------------------------------------------------------------------
+   * Time
+   * ------------------------------------------------------------------ */
+
+  // ?time=2026-12-31T23:59:50 shifts the clock — for previews, screenshots and tests.
+  let timeOffset = 0;
+  const forced = new URLSearchParams(location.search).get('time');
+  if (forced && !Number.isNaN(Date.parse(forced))) timeOffset = Date.parse(forced) - Date.now();
+
+  /** The current time in ms. Decorations use this instead of Date.now(). */
+  DD.now = () => Date.now() + timeOffset;
+
+  /* ------------------------------------------------------------------
    * Loading decorations
    * ------------------------------------------------------------------ */
 
@@ -194,6 +206,7 @@
       util: DD.util,
       lang: DD.lang,
       text: DD.text,
+      now: DD.now,
     };
 
     const instance = { def, env, el, visible: true, last: 0 };

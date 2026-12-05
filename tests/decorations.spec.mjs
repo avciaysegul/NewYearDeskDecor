@@ -90,6 +90,17 @@ describe('project', () => {
   });
 });
 
+describe('time', () => {
+  test('?time= shifts the clock decorations see', async () => {
+    const { p, errors } = await open(page('gallery.html', '?time=2026-12-31T23:59:50'));
+    const now = await p.evaluate(() => window.DeskDecor.now());
+    await p.close();
+    const expected = new Date(2026, 11, 31, 23, 59, 50).getTime();
+    assert.ok(Math.abs(now - expected) < 5000, `now() = ${new Date(now).toString()}`);
+    assert.deepEqual(errors, []);
+  });
+});
+
 describe('isolation', () => {
   // Every decoration is its own world: its file may only register itself.
   for (const id of ids) {

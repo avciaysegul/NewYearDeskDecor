@@ -70,16 +70,17 @@ DeskDecor.registerDecoration({
 });
 ```
 
-| `env`                                      | Meaning                                                                |
-| ------------------------------------------ | ---------------------------------------------------------------------- |
-| `W`, `H`, `DPR`                            | size in CSS px and pixel ratio                                         |
-| `scale`                                    | `min(W / size.width, H / size.height)` — multiply design lengths by it |
-| `time`                                     | seconds the decoration has been running                                |
-| `state`                                    | this instance’s own state                                              |
-| `ctx.base`, `ctx.live`                     | static and animated canvas contexts                                    |
-| `performance`, `reducedMotion`             | draw less / move less                                                  |
-| `lang()`, `text({ tr, en })`               | current language                                                       |
-| `util` (`rand`, `prng`, `glow`, `canvas`…) | helpers                                                                |
+| `env`                                      | Meaning                                                                                                               |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `W`, `H`, `DPR`                            | size in CSS px and pixel ratio                                                                                        |
+| `scale`                                    | `min(W / size.width, H / size.height)` — multiply design lengths by it                                                |
+| `time`                                     | seconds the decoration has been running                                                                               |
+| `now()`                                    | the current time in ms — use it instead of `Date.now()`; `?time=2026-12-31T23:59:50` shifts it for previews and tests |
+| `state`                                    | this instance’s own state                                                                                             |
+| `ctx.base`, `ctx.live`                     | static and animated canvas contexts                                                                                   |
+| `performance`, `reducedMotion`             | draw less / move less                                                                                                 |
+| `lang()`, `text({ tr, en })`               | current language                                                                                                      |
+| `util` (`rand`, `prng`, `glow`, `canvas`…) | helpers                                                                                                               |
 
 The canvases are transparent: paint only the decoration itself.
 
