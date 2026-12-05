@@ -4,28 +4,27 @@
 
 ## Type
 
-- [ ] New scene
-- [ ] Scene change
-- [ ] Engine / settings
+- [ ] New decoration
+- [ ] Decoration change
+- [ ] Core / gallery (web)
+- [ ] Desktop app (src-tauri)
 - [ ] Docs, tooling or CI
 
 ## Checklist
 
 - [ ] `npm run lint` and `npm test` pass
-- [ ] `npm run check:manifests` is clean (ran `npm run build:manifests` if options changed)
-- [ ] Both languages (tr / en) are complete
-- [ ] No console errors; steady frame rate at 1920×1080
-- [ ] Performance mode still works
+- [ ] Turkish and English are complete
+- [ ] No console errors
 
-### For scenes (see [DESIGN.md](../DESIGN.md))
+### For decorations (see [DESIGN.md](../DESIGN.md))
 
-- [ ] Matches the approved scene brief
-- [ ] Top-left area stays quiet; desktop icons are readable
-- [ ] HUD readable in every position
-- [ ] Checked at 1366×768, 1920×1080, 2560×1440, 3440×1440 and 1080×1920
-- [ ] `scenes/<id>/preview.jpg` updated with `npm run screenshots -- <id>`
-- [ ] Added to the scene tables in README.md and README.tr.md
+- [ ] Matches the approved brief
+- [ ] Looks right on a dark, a light and a busy wallpaper
+- [ ] Looks right at 50 %, 100 % and 200 %
+- [ ] Calm when idle; works with performance mode and reduced motion
+- [ ] `docs/decorations/<id>.png` updated with `npm run screenshots -- <id>`
+- [ ] Added to the tables in README.md and README.tr.md
 
 ## Screenshots
 
-<!-- Before / after, or the new scene. -->
+<!-- The decoration on the desktop, or before / after. -->
