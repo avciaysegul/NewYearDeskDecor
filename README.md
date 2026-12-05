@@ -18,9 +18,10 @@ Pick a decoration, put it on your desktop, drag it anywhere. It stays there, beh
 
 ## Decorations
 
-| Decoration                                                                         |                                                                                                                                                                          |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <img src="docs/decorations/christmas-tree.png" width="150" alt="Christmas Tree" /> | **Christmas Tree** · _Yılbaşı Ağacı_<br>A full fir in a wicker basket with gifts. The warm lights breathe in a slow wave; click and a chase of light runs down the tree. |
+| Decoration                                                                                 |                                                                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/decorations/christmas-tree.png" width="150" alt="Christmas Tree" />         | **Christmas Tree** · _Yılbaşı Ağacı_<br>A full fir in a wicker basket with gifts. The warm lights breathe in a slow wave; click and a chase of light runs down the tree.                                   |
+| <img src="docs/decorations/new-year-countdown.png" width="150" alt="New Year Countdown" /> | **New Year Countdown** · _Yılbaşı Sayacı_<br>A wooden block calendar counting the days, hours and minutes to the new year. Blocks roll over when a number changes; at midnight, confetti and the new year. |
 
 Have an idea? [Suggest a decoration](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 

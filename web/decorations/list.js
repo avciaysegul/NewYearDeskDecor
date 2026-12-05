@@ -10,6 +10,7 @@
 
   DD.decorationList = [
     'christmas-tree',
+    'new-year-countdown',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
