@@ -127,5 +127,7 @@ Without Rust you can still try the app: every push to `main` builds it in CI —
 
 ## Commits
 
+Commits are authored by the maintainer, **Ayşegül Avcı**. Do not add AI co-author or session trailers (`Co-Authored-By: Claude`, `Claude-Session`, …) to commits or pull requests.
+
 Short, present tense, one topic each, with a scope:
 `decoration(christmas-tree): twinkle the lights` · `web(gallery): show what is on the desktop` · `app: remember the layout per monitor` · `docs: add the tree preview` · `ci: cache Rust builds`.
