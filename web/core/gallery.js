@@ -30,8 +30,6 @@
 
       const display = document.createElement('div');
       display.className = 'display';
-      // Keep the decoration's proportions inside the display case.
-      display.style.aspectRatio = `${def.size.width} / ${def.size.height}`;
       item.appendChild(display);
 
       const name = document.createElement('h2');
