@@ -24,6 +24,7 @@
     'kokina',
     'champagne-glasses',
     'mandarin-basket',
+    'midnight-clock',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
