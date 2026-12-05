@@ -18,9 +18,9 @@ Pick a decoration, put it on your desktop, drag it anywhere. It stays there, beh
 
 ## Decorations
 
-| Decoration                           |             |
-| ------------------------------------ | ----------- |
-| **Christmas Tree** · _Yılbaşı Ağacı_ | _in design_ |
+| Decoration                                                                         |                                                                                                                                                                          |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <img src="docs/decorations/christmas-tree.png" width="150" alt="Christmas Tree" /> | **Christmas Tree** · _Yılbaşı Ağacı_<br>A full fir in a wicker basket with gifts. The warm lights breathe in a slow wave; click and a chase of light runs down the tree. |
 
 Have an idea? [Suggest a decoration](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 

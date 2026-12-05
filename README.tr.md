@@ -14,9 +14,9 @@ Bir süs seç, masaüstüne koy, istediğin yere sürükle. Pencerelerinin arkas
 
 ## Süsler
 
-| Süs               |                |
-| ----------------- | -------------- |
-| **Yılbaşı Ağacı** | _tasarlanıyor_ |
+| Süs                                                                               |                                                                                                                                                            |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/decorations/christmas-tree.png" width="150" alt="Yılbaşı Ağacı" /> | **Yılbaşı Ağacı**<br>Hasır sepette, dibinde hediyelerle gür bir köknar. Sıcak ışıklar yavaşça dalgalanır; tıklayınca ağaçtan aşağı bir ışık dalgası koşar. |
 
 Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 
