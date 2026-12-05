@@ -23,6 +23,7 @@
     'candle',
     'kokina',
     'champagne-glasses',
+    'mandarin-basket',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
