@@ -20,6 +20,7 @@
     'gingerbread-house',
     'gift-boxes',
     'christmas-stocking',
+    'candle',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
