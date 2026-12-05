@@ -14,6 +14,7 @@
     'snow-globe',
     'candy-cane',
     'pine-wreath',
+    'pine-garland',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
