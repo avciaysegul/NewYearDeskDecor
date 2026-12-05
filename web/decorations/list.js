@@ -22,6 +22,7 @@
     'christmas-stocking',
     'candle',
     'kokina',
+    'champagne-glasses',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
