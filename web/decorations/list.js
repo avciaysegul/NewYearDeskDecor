@@ -15,6 +15,7 @@
     'candy-cane',
     'pine-wreath',
     'pine-garland',
+    'snowman',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
