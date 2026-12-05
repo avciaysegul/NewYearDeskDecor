@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeskDecor</title>
+    <link rel="stylesheet" href="styles/decoration.css" />
+  </head>
+  <body>
+    <!-- One decoration per window. In the app this window is transparent and sits on the desktop. -->
+    <div id="stage" class="stage"></div>
+    <button
+      id="grip"
+      class="grip"
+      type="button"
+      tabindex="-1"
+      aria-hidden="true"
+    ></button>
+    <div id="menu" class="menu" role="menu" hidden>
+      <button
+        type="button"
+        role="menuitem"
+        data-action="gallery"
+        data-i18n="openGallery"
+      ></button>
+      <button
+        type="button"
+        role="menuitem"
+        data-action="remove"
+        data-i18n="removeFromDesktop"
+      ></button>
+    </div>
+
+    <script src="core/deskdecor.js"></script>
+    <script src="core/app.js"></script>
+    <script src="i18n/tr.js"></script>
+    <script src="i18n/en.js"></script>
+    <script src="decorations/list.js"></script>
+    <script src="core/decoration-page.js"></script>
+  </body>
+</html>

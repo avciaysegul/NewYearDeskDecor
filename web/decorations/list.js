@@ -1,0 +1,14 @@
+/*
+ * Every decoration, in gallery order. Each id is a folder:
+ *   web/decorations/<id>/decoration.js
+ * `npm run new-decoration` adds new ids here.
+ */
+(function (root) {
+  "use strict";
+
+  const DD = (root.DeskDecor = root.DeskDecor || {});
+
+  DD.decorationList = [
+    // decorations:end
+  ];
+})(typeof window !== "undefined" ? window : globalThis);

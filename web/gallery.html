@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeskDecor</title>
+    <link rel="stylesheet" href="styles/gallery.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <h1>DeskDecor</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="shelves" id="shelves" aria-live="polite"></section>
+      <p class="empty" id="empty" data-i18n="emptyShelf" hidden></p>
+    </main>
+
+    <footer class="status">
+      <p id="status"></p>
+      <p class="hint" data-i18n="placeHint"></p>
+      <button
+        type="button"
+        class="link"
+        id="remove-all"
+        data-i18n="removeAll"
+        hidden
+      ></button>
+    </footer>
+
+    <script src="core/deskdecor.js"></script>
+    <script src="core/app.js"></script>
+    <script src="i18n/tr.js"></script>
+    <script src="i18n/en.js"></script>
+    <script src="decorations/list.js"></script>
+    <script src="core/gallery.js"></script>
+  </body>
+</html>

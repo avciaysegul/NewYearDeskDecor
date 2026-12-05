@@ -1,0 +1,92 @@
+/* A decoration window. Transparent in the app; a quiet backdrop in the browser for previewing. */
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+body:not(.in-app) {
+  background: radial-gradient(
+    120% 90% at 50% 20%,
+    #26354a 0%,
+    #121a27 60%,
+    #0b1019 100%
+  );
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  cursor: grab;
+}
+.stage:active {
+  cursor: grabbing;
+}
+
+/* Corner grip, only visible while hovering the window in the app. */
+.grip {
+  position: fixed;
+  right: 2px;
+  bottom: 2px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgba(255, 255, 255, 0.7) 50% 58%,
+    transparent 58% 70%,
+    rgba(255, 255, 255, 0.7) 70% 78%,
+    transparent 78%
+  );
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+body.in-app:hover .grip {
+  opacity: 0.85;
+}
+body:not(.in-app) .grip {
+  display: none;
+}
+
+.menu {
+  position: fixed;
+  z-index: 10;
+  min-width: 168px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(24, 32, 30, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #eaf0ee;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.menu button:hover,
+.menu button:focus-visible {
+  outline: none;
+  background: rgba(216, 178, 106, 0.22);
+}
+
+[hidden] {
+  display: none !important;
+}
