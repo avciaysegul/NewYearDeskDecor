@@ -12,6 +12,7 @@
     'christmas-tree',
     'new-year-countdown',
     'snow-globe',
+    'candy-cane',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
