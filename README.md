@@ -1,65 +1,102 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="" />
+<img src="src-tauri/icons/128x128@2x.png" width="88" height="88" alt="" />
 
 # DeskDecor
 
 **Animated holiday decorations for your Windows desktop.**
 
-Pick a decoration, put it on your desktop, drag it anywhere. It stays there, behind your windows.
+Drag a decoration out of the gallery onto your desktop. It stays there — behind your windows, on top of your wallpaper — and comes back after a restart.
 
 [![CI](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/avciaysegul/deskdecor?label=download)](https://github.com/avciaysegul/deskdecor/releases/latest)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Türkçe](README.tr.md) · [Decorations](#decorations) · [Install](#install) · [How it works](#how-it-works) · [Contributing](#contributing)
+[Türkçe](README.tr.md) · [Decorations](#decorations) · [Download](#download) · [Using it](#using-it) · [How it works](#how-it-works) · [Development](#development)
 
 </div>
 
+![Three DeskDecor decorations on a desktop](docs/showcase-en.jpg)
+
 ## Decorations
 
-| Decoration                                                                                 |                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/decorations/christmas-tree.png" width="150" alt="Christmas Tree" />         | **Christmas Tree** · _Yılbaşı Ağacı_<br>A full fir in a wicker basket with gifts. The warm lights breathe in a slow wave; click and a chase of light runs down the tree.                                                    |
-| <img src="docs/decorations/new-year-countdown.png" width="150" alt="New Year Countdown" /> | **New Year Countdown** · _Yılbaşı Sayacı_<br>A wooden block calendar counting the days, hours and minutes to the new year. Blocks roll over when a number changes; at midnight, confetti and the new year.                  |
-| <img src="docs/decorations/snow-globe.png" width="150" alt="Snow Globe" />                 | **Snow Globe** · _Kar Küresi_<br>Santa in his sleigh with a reindeer, on a red lacquer base. Snow drifts and the reindeer's breath puffs in the cold; click and the snow swirls as the sleigh flies a lap around the globe. |
+|                                                                                            |                                                                                                                                                                                                                                                                                               |
+| :----------------------------------------------------------------------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|     <img src="docs/decorations/christmas-tree.png" width="140" alt="Christmas Tree" />     | **Christmas Tree** · _Yılbaşı Ağacı_<br>A full fir in a wicker basket with gifts at its foot, hung with glass baubles. The warm lights breathe in a slow wave and the star glints now and then. **Click:** a chase of light runs down the tree.                                               |
+| <img src="docs/decorations/new-year-countdown.png" width="140" alt="New Year Countdown" /> | **New Year Countdown** · _Yılbaşı Sayacı_<br>A wooden block calendar counting the days, hours and minutes to the new year; a block rolls over when its number changes. The last ten seconds are counted out, then confetti and the new year all of New Year's Day. **Click:** the blocks hop. |
+|         <img src="docs/decorations/snow-globe.png" width="140" alt="Snow Globe" />         | **Snow Globe** · _Kar Küresi_<br>Santa in his sleigh with a reindeer, on a red lacquer base. Snow drifts and the reindeer's breath puffs in the cold. **Click:** the snow swirls and the sleigh flies a lap around the globe.                                                                 |
 
-Have an idea? [Suggest a decoration](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
+More are on the way. Have an idea? [Suggest a decoration](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 
-## Install
+## Download
 
-1. Download **`DeskDecor_x.y.z_x64-setup.exe`** from the [latest release](https://github.com/avciaysegul/deskdecor/releases/latest) — a few MB.
-2. Run it. Windows may say _“Windows protected your PC”_ because the app is not code-signed: choose **More info → Run anyway**.
-3. The gallery opens. Drag a decoration out of the window onto your desktop, or choose **Put on desktop**.
+DeskDecor is in its first version and there is no release yet. Until then, try the latest build:
 
-Requires Windows 10 or 11 (it uses the Edge WebView2 runtime that comes with Windows).
+1. Open the [latest successful CI run](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) and download **deskdecor-windows-…** under _Artifacts_ (you need to be signed in to GitHub).
+2. Unzip it. Run `DeskDecor_…_x64-setup.exe` to install, or `deskdecor.exe` to run it without installing.
+3. Windows may say _“Windows protected your PC”_ because the app is not code-signed: choose **More info → Run anyway**.
+
+When releases start, the installer will be on the [Releases](https://github.com/avciaysegul/deskdecor/releases) page.
+
+Requires Windows 10 or 11. DeskDecor uses the Edge WebView2 runtime that comes with Windows, so the download is only a few MB.
 
 ## Using it
 
+<img src="docs/gallery-en.png" width="560" align="right" alt="The DeskDecor gallery" />
+
+- **Add**: drag a decoration out of the gallery window and drop it on your desktop. (In a browser, the button opens a preview.)
 - **Move**: drag the decoration.
 - **Resize**: drag the small corner that appears when you hover it.
 - **Play**: click it — each decoration answers in its own way.
-- **Remove**: right-click → _Remove from desktop_.
-- **Gallery**: click the DeskDecor icon in the system tray. Closing the gallery keeps your decorations on the desktop; _Quit_ in the tray menu closes everything.
+- **Remove**: right-click it → _Remove from desktop_.
+- **Gallery**: click the DeskDecor icon in the system tray (the ^ arrow next to the clock).
+- **Quit**: right-click the tray icon → _Quit_. Closing the gallery keeps your decorations on the desktop.
 
-Your decorations come back where you left them the next time DeskDecor starts.
+Your decorations come back where you left them the next time DeskDecor starts. The interface is in Turkish and English.
+
+<br clear="right" />
 
 ## How it works
 
-Each decoration is drawn with code on a `<canvas>` — no images or videos — so it stays sharp at any size and weighs a few kilobytes. The desktop app is built with [Tauri](https://tauri.app): every decoration is a small transparent window that sits behind your other windows. DeskDecor does not connect to the internet and collects nothing.
+- **Decorations are drawn with code.** Each one is a single JavaScript file that paints on a `<canvas>` — no images or videos — so it stays sharp at any size and weighs a few kilobytes. Anything that does not move is drawn once; each frame only paints what changes.
+- **Every decoration is its own window.** The desktop app is built with [Tauri](https://tauri.app): each decoration is a small transparent, borderless window that sits behind your other windows and out of the taskbar. If one has a problem, the others keep running.
+- **Decorations don't touch each other.** Each lives in its own folder and may only register itself; a test checks this, so changing one cannot break another.
+- **Private.** DeskDecor does not connect to the internet and collects nothing. Your layout is saved in `%APPDATA%\io.github.avciaysegul.deskdecor\layout.json`.
+
+## Development
+
+```
+web/                      everything you see (plain HTML, CSS, JavaScript — no build step)
+├── gallery.html          the gallery window
+├── decoration.html       one decoration per desktop window
+├── core/                 the shared runtime and the bridge to the app
+└── decorations/<id>/     one folder per decoration
+src-tauri/                the desktop app (Rust): windows, tray, saved layout
+tools/  tests/  docs/     developer tools, tests, README images
+```
+
+**To work on decorations** you only need [Node.js](https://nodejs.org) 22+:
+
+```bash
+npm install
+npx playwright install chromium          # once, for tests and screenshots
+start web/gallery.html                   # the gallery with live previews, in your browser
+npm run new-decoration -- "Kardan Adam" "Snowman"   # a new decoration from the template
+npm test                                 # lint with `npm run lint`
+npm run screenshots                      # refresh the images in docs/
+```
+
+**To run or build the desktop app** you also need [Rust](https://rustup.rs) (its installer offers the Microsoft C++ Build Tools — accept them):
+
+```bash
+npm start            # run the app (the first build takes a few minutes)
+npm run build        # build the installer in src-tauri/target/release/bundle/nsis/
+```
+
+Every push to `main` is linted, tested and built on GitHub Actions. Pushing a tag like `v0.1.0` publishes a release with the installer.
 
 ## Contributing
 
-New decorations, translations and bug reports are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
-How the project is built is in [AGENTS.md](AGENTS.md); how decorations should look and move is in [DESIGN.md](DESIGN.md).
-
-```bash
-npm install && npx playwright install chromium
-# open web/gallery.html in your browser to develop decorations
-npm run new-decoration -- "Kar Küresi" "Snow Globe"
-npm test
-npm start          # run the desktop app (needs Rust)
-```
+New decorations, translations and bug reports are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). The architecture and rules are in [AGENTS.md](AGENTS.md); how decorations should look and move is in [DESIGN.md](DESIGN.md).
 
 ## License
 

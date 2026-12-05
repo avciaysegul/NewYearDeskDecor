@@ -1,49 +1,102 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="" />
+<img src="src-tauri/icons/128x128@2x.png" width="88" height="88" alt="" />
 
 # DeskDecor
 
 **Windows masaüstün için canlı yılbaşı süsleri.**
 
-Bir süs seç, masaüstüne koy, istediğin yere sürükle. Pencerelerinin arkasında, orada kalır.
+Galeriden bir süsü masaüstüne sürükle. Orada kalır: pencerelerinin arkasında, duvar kâğıdının önünde. Bilgisayarı yeniden başlatsan da geri gelir.
 
-[English](README.md) · [Süsler](#süsler) · [Kurulum](#kurulum) · [Kullanım](#kullanım) · [Katkı](#katkı)
+[![CI](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml)
+[![MIT Lisansı](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
+
+[English](README.md) · [Süsler](#süsler) · [İndir](#indir) · [Kullanım](#kullanım) · [Nasıl çalışır](#nasıl-çalışır) · [Geliştirme](#geliştirme)
 
 </div>
 
+![Masaüstünde üç DeskDecor süsü](docs/showcase-tr.jpg)
+
 ## Süsler
 
-| Süs                                                                                    |                                                                                                                                                                                            |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <img src="docs/decorations/christmas-tree.png" width="150" alt="Yılbaşı Ağacı" />      | **Yılbaşı Ağacı**<br>Hasır sepette, dibinde hediyelerle gür bir köknar. Sıcak ışıklar yavaşça dalgalanır; tıklayınca ağaçtan aşağı bir ışık dalgası koşar.                                 |
-| <img src="docs/decorations/new-year-countdown.png" width="150" alt="Yılbaşı Sayacı" /> | **Yılbaşı Sayacı**<br>Yeni yıla kalan gün, saat ve dakikayı sayan ahşap blok takvim. Sayı değişince blok yuvarlanır; gece yarısı konfeti ve yeni yıl.                                      |
-| <img src="docs/decorations/snow-globe.png" width="150" alt="Kar Küresi" />             | **Kar Küresi**<br>Kırmızı lake tabanlı kürede kızağında Noel Baba ve ren geyiği. Kar yağar, ren geyiğinin nefesi buhar olur; tıklayınca kar savrulur ve kızak kürenin içinde bir tur atar. |
+|                                                                                        |                                                                                                                                                                                                                                     |
+| :------------------------------------------------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|   <img src="docs/decorations/christmas-tree.png" width="140" alt="Yılbaşı Ağacı" />    | **Yılbaşı Ağacı**<br>Hasır sepette, dibinde hediyeler olan, cam toplarla süslü gür bir köknar. Sıcak ışıklar yavaşça dalgalanır, tepedeki yıldız arada bir parlar. **Tıklayınca:** ağaçtan aşağı bir ışık dalgası koşar.            |
+| <img src="docs/decorations/new-year-countdown.png" width="140" alt="Yılbaşı Sayacı" /> | **Yılbaşı Sayacı**<br>Yeni yıla kalan gün, saat ve dakikayı sayan ahşap blok takvim; sayı değişince blok yuvarlanıp döner. Son on saniye tek tek sayılır, sonra konfeti ve 1 Ocak boyunca yeni yıl. **Tıklayınca:** bloklar hoplar. |
+|       <img src="docs/decorations/snow-globe.png" width="140" alt="Kar Küresi" />       | **Kar Küresi**<br>Kırmızı lake tabanlı kürede kızağında Noel Baba ve ren geyiği. Kar yağar, ren geyiğinin nefesi soğukta buhar olur. **Tıklayınca:** kar savrulur, kızak kürenin içinde bir tur atar.                               |
 
-Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
+Yenileri yolda. Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 
-## Kurulum
+## İndir
 
-1. [Son sürümden](https://github.com/avciaysegul/deskdecor/releases/latest) **`DeskDecor_x.y.z_x64-setup.exe`** dosyasını indir (birkaç MB).
-2. Çalıştır. Uygulama imzalı olmadığı için Windows _“Bilgisayarınız korundu”_ uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır**'ı seç.
-3. Galeri açılır. Bir süsü pencerenin dışına sürükleyip masaüstüne bırak ya da **Masaüstüne koy**'a tıkla.
+DeskDecor ilk sürümünde ve henüz yayınlanmış bir sürüm yok. O zamana kadar en son derlemeyi deneyebilirsin:
 
-Windows 10 veya 11 gerekir (Windows'la gelen Edge WebView2'yi kullanır).
+1. [Son başarılı CI çalışmasını](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) aç, _Artifacts_ altındaki **deskdecor-windows-…** dosyasını indir (GitHub'a giriş yapmış olman gerekir).
+2. Zip'i çıkart. Kurmak için `DeskDecor_…_x64-setup.exe`'yi, kurmadan çalıştırmak için `deskdecor.exe`'yi aç.
+3. Uygulama imzalı olmadığı için Windows _“Bilgisayarınız korundu”_ diyebilir: **Ek bilgi → Yine de çalıştır**'ı seç.
+
+Sürümler yayınlanmaya başlayınca kurulum dosyası [Releases](https://github.com/avciaysegul/deskdecor/releases) sayfasında olacak.
+
+Windows 10 veya 11 gerekir. DeskDecor, Windows'la gelen Edge WebView2'yi kullandığı için indirme boyutu sadece birkaç MB.
 
 ## Kullanım
 
+<img src="docs/gallery-tr.png" width="560" align="right" alt="DeskDecor galerisi" />
+
+- **Ekle**: bir süsü galeri penceresinin dışına sürükleyip masaüstüne bırak. (Tarayıcıda buton bir önizleme açar.)
 - **Taşı**: süsü sürükle.
 - **Boyutlandır**: üzerine gelince beliren köşeden sürükle.
 - **Oyna**: tıkla, her süs kendince karşılık verir.
 - **Kaldır**: sağ tık → _Masaüstünden kaldır_.
-- **Galeri**: sistem tepsisindeki DeskDecor simgesine tıkla. Galeriyi kapatınca süsler masaüstünde kalır; tepsi menüsündeki _Çıkış_ her şeyi kapatır.
+- **Galeri**: sistem tepsisindeki DeskDecor simgesine tıkla (saatin yanındaki ^ okunun altında).
+- **Kapat**: tepsi simgesine sağ tık → _Çıkış_. Galeriyi kapatmak süsleri masaüstünden kaldırmaz.
 
-DeskDecor bir sonraki açılışta süsleri bıraktığın yere geri koyar. İnternete bağlanmaz, hiçbir veri toplamaz.
+DeskDecor bir sonraki açılışta süsleri bıraktığın yere geri koyar. Arayüz Türkçe ve İngilizce.
+
+<br clear="right" />
+
+## Nasıl çalışır
+
+- **Süsler kodla çizilir.** Her biri `<canvas>` üzerine çizen tek bir JavaScript dosyası; görsel ya da video yok. Bu yüzden her boyutta keskin kalır, birkaç KB tutar. Hareket etmeyen kısımlar bir kez çizilir, her karede sadece değişenler çizilir.
+- **Her süs kendi penceresinde.** Masaüstü uygulaması [Tauri](https://tauri.app) ile yapıldı: her süs, pencerelerinin arkasında duran, görev çubuğunda görünmeyen küçük, şeffaf, çerçevesiz bir pencere. Birinde sorun çıkarsa diğerleri çalışmaya devam eder.
+- **Süsler birbirine karışmaz.** Her biri kendi klasöründe durur ve sadece kendini kaydedebilir. Bunu bir test kontrol ediyor, yani birini değiştirmek diğerini bozamaz.
+- **Gizlilik.** DeskDecor internete bağlanmaz, hiçbir veri toplamaz. Yerleşim `%APPDATA%\io.github.avciaysegul.deskdecor\layout.json` dosyasına kaydedilir.
+
+## Geliştirme
+
+```
+web/                      gördüğün her şey (sade HTML, CSS, JavaScript; derleme adımı yok)
+├── gallery.html          galeri penceresi
+├── decoration.html       her masaüstü penceresinde bir süs
+├── core/                 ortak motor ve uygulamayla köprü
+└── decorations/<id>/     her süse bir klasör
+src-tauri/                masaüstü uygulaması (Rust): pencereler, tepsi, kayıtlı yerleşim
+tools/  tests/  docs/     geliştirici araçları, testler, README görselleri
+```
+
+**Süsler üzerinde çalışmak için** sadece [Node.js](https://nodejs.org) 22+ yeterli:
+
+```bash
+npm install
+npx playwright install chromium          # bir kez; testler ve ekran görüntüleri için
+start web/gallery.html                   # canlı önizlemeli galeri, tarayıcıda
+npm run new-decoration -- "Kardan Adam" "Snowman"   # şablondan yeni bir süs
+npm test                                 # kod kontrolü için: npm run lint
+npm run screenshots                      # docs/ içindeki görselleri yenile
+```
+
+**Masaüstü uygulamasını çalıştırmak ya da derlemek için** ayrıca [Rust](https://rustup.rs) gerekir (kurulumda önerdiği Microsoft C++ Build Tools'u kabul et):
+
+```bash
+npm start            # uygulamayı çalıştır (ilk derleme birkaç dakika sürer)
+npm run build        # kurulum dosyasını src-tauri/target/release/bundle/nsis/ içine derle
+```
+
+`main` dalına her push GitHub Actions'ta kontrol edilir, test edilir ve derlenir. `v0.1.0` gibi bir etiket push'lamak kurulum dosyasıyla birlikte bir sürüm yayınlar.
 
 ## Katkı
 
-Yeni süsler, çeviriler ve hata bildirimleri memnuniyetle karşılanır: [CONTRIBUTING.md](CONTRIBUTING.md).
-Projenin yapısı [AGENTS.md](AGENTS.md)'de, süslerin nasıl görünüp hareket edeceği [DESIGN.md](DESIGN.md)'de.
+Yeni süsler, çeviriler ve hata bildirimleri memnuniyetle karşılanır: [CONTRIBUTING.md](CONTRIBUTING.md). Mimari ve kurallar [AGENTS.md](AGENTS.md)'de, süslerin nasıl görünüp hareket edeceği [DESIGN.md](DESIGN.md)'de.
 
 ## Lisans
 
