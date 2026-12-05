@@ -16,6 +16,7 @@
     'pine-wreath',
     'pine-garland',
     'snowman',
+    'hot-chocolate',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
