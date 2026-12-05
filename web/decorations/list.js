@@ -19,6 +19,7 @@
     'hot-chocolate',
     'gingerbread-house',
     'gift-boxes',
+    'christmas-stocking',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
