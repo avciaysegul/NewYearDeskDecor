@@ -15,8 +15,7 @@
     removeAll: 'Hepsini kaldır',
     emptyShelf: 'Vitrin şimdilik boş.',
     placeHint:
-      'Bir süsü bu pencerenin dışına sürükleyip masaüstüne bırak. Masaüstünde sürükleyerek taşı, köşesinden büyüt, sağ tıklayıp kaldır.',
-    dropOutside: 'Masaüstüne bırakmak için pencerenin dışına sürükle',
+      'Bir süse tıklayınca oynar, “Masaüstüne koy” ile eklenir. Masaüstünde sürükleyerek taşı, köşesinden büyüt, sağ tıklayıp kaldır.',
     removeFromDesktop: 'Masaüstünden kaldır',
     openGallery: 'Galeriyi aç',
     resize: 'Boyutlandır',

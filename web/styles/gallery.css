@@ -111,36 +111,7 @@ main {
 }
 
 .display {
-  cursor: grab;
-  touch-action: none;
-}
-body.dragging,
-body.dragging .display {
-  cursor: grabbing;
-}
-
-/* The preview that follows the cursor while dragging to the desktop. */
-.ghost {
-  position: fixed;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  pointer-events: none;
-  transform: translate(-50%, -92%);
-  opacity: 0.92;
-}
-.ghost span {
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(10, 21, 18, 0.88);
-  color: var(--frost);
-  font-size: 12px;
-  white-space: nowrap;
-}
-.ghost.outside span {
-  display: none;
+  cursor: pointer;
 }
 
 /* The walnut shelf under each decoration. */

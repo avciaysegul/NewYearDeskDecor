@@ -6,7 +6,7 @@
 
 **Animated holiday decorations for your Windows desktop.**
 
-Drag a decoration out of the gallery onto your desktop. It stays there — behind your windows, on top of your wallpaper — and comes back after a restart.
+Pick a decoration in the gallery and put it on your desktop. It stays there — behind your windows, on top of your wallpaper — and comes back after a restart.
 
 [![CI](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -46,7 +46,7 @@ Requires Windows 10 or 11. DeskDecor uses the Edge WebView2 runtime that comes w
 
 <img src="docs/gallery-en.png" width="560" align="right" alt="The DeskDecor gallery" />
 
-- **Add**: drag a decoration out of the gallery window and drop it on your desktop. (In a browser, the button opens a preview.)
+- **Add**: click **Put on desktop** under a decoration in the gallery. Click a preview to see it play. (In a browser, the button opens a preview.)
 - **Move**: drag the decoration.
 - **Resize**: drag the small corner that appears when you hover it.
 - **Play**: click it — each decoration answers in its own way.

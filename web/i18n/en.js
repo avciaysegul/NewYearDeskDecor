@@ -15,8 +15,7 @@
     removeAll: 'Remove all',
     emptyShelf: 'The shelf is empty for now.',
     placeHint:
-      'Drag a decoration out of this window to drop it on your desktop. There, drag to move, use the corner to resize, right-click to remove.',
-    dropOutside: 'Drag outside this window to drop it on your desktop',
+      'Click a decoration to play it, and “Put on desktop” to add it. On the desktop, drag to move, use the corner to resize, right-click to remove.',
     removeFromDesktop: 'Remove from desktop',
     openGallery: 'Open gallery',
     resize: 'Resize',

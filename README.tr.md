@@ -6,7 +6,7 @@
 
 **Windows masaüstün için canlı yılbaşı süsleri.**
 
-Galeriden bir süsü masaüstüne sürükle. Orada kalır: pencerelerinin arkasında, duvar kâğıdının önünde. Bilgisayarı yeniden başlatsan da geri gelir.
+Galeriden bir süs seç, masaüstüne koy. Orada kalır: pencerelerinin arkasında, duvar kâğıdının önünde. Bilgisayarı yeniden başlatsan da geri gelir.
 
 [![CI](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml)
 [![MIT Lisansı](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
@@ -46,7 +46,7 @@ Windows 10 veya 11 gerekir. DeskDecor, Windows'la gelen Edge WebView2'yi kulland
 
 <img src="docs/gallery-tr.png" width="560" align="right" alt="DeskDecor galerisi" />
 
-- **Ekle**: bir süsü galeri penceresinin dışına sürükleyip masaüstüne bırak. (Tarayıcıda buton bir önizleme açar.)
+- **Ekle**: galeride süsün altındaki **Masaüstüne koy** butonuna tıkla. Önizlemeye tıklarsan süs oynar. (Tarayıcıda buton bir önizleme açar.)
 - **Taşı**: süsü sürükle.
 - **Boyutlandır**: üzerine gelince beliren köşeden sürükle.
 - **Oyna**: tıkla, her süs kendince karşılık verir.
