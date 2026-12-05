@@ -19,7 +19,7 @@ Two parts:
 2. **Decorations are drawn with code.** No image, video or font files — a decoration is a few KB and sharp at any size.
 3. **No network.** No CDNs, web fonts, analytics or update checks.
 4. **State lives in `env.state`.** The gallery runs many decorations on one page; variables at the top of a decoration file are shared between instances.
-5. **One decoration, one folder.** A decoration never edits the core or another decoration. Core changes go in their own commit.
+5. **One decoration, one folder.** A decoration file may only call `registerDecoration` — no globals, no changes to the core or other decorations (a test checks this). Core changes go in their own commit.
 6. **Two languages, always.** Every user-facing string exists in Turkish (`tr`) and English (`en`).
 7. **Keep the Rust side small.** Windows, tray, layout file — nothing else. Anything visual belongs in `web/`.
 8. **Ask before large changes.** Renaming files, changing the decoration contract, adding a dependency or a Tauri permission needs the maintainer’s approval.

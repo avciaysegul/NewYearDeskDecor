@@ -24,7 +24,7 @@ Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issu
 
 1. [Son sürümden](https://github.com/avciaysegul/deskdecor/releases/latest) **`DeskDecor_x.y.z_x64-setup.exe`** dosyasını indir (birkaç MB).
 2. Çalıştır. Uygulama imzalı olmadığı için Windows _“Bilgisayarınız korundu”_ uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır**'ı seç.
-3. Galeri açılır. **Masaüstüne koy**'a tıkla.
+3. Galeri açılır. Bir süsü pencerenin dışına sürükleyip masaüstüne bırak ya da **Masaüstüne koy**'a tıkla.
 
 Windows 10 veya 11 gerekir (Windows'la gelen Edge WebView2'yi kullanır).
 

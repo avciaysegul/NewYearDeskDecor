@@ -28,7 +28,7 @@ Have an idea? [Suggest a decoration](https://github.com/avciaysegul/deskdecor/is
 
 1. Download **`DeskDecor_x.y.z_x64-setup.exe`** from the [latest release](https://github.com/avciaysegul/deskdecor/releases/latest) — a few MB.
 2. Run it. Windows may say _“Windows protected your PC”_ because the app is not code-signed: choose **More info → Run anyway**.
-3. The gallery opens. Choose **Put on desktop**.
+3. The gallery opens. Drag a decoration out of the window onto your desktop, or choose **Put on desktop**.
 
 Requires Windows 10 or 11 (it uses the Edge WebView2 runtime that comes with Windows).
 
