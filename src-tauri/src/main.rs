@@ -1,0 +1,308 @@
+//! DeskDecor desktop app.
+//!
+//! Each decoration on the desktop is its own small, transparent, borderless
+//! window that stays behind other windows. The app lives in the system tray;
+//! the gallery window is where decorations are put on the desktop. Positions
+//! and sizes are saved to `layout.json` in the app's config folder and
+//! restored on the next start.
+
+// No console window in release builds on Windows.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+use serde::{Deserialize, Serialize};
+use std::{
+    fs,
+    path::PathBuf,
+    sync::Mutex,
+    time::{SystemTime, UNIX_EPOCH},
+};
+use tauri::{
+    menu::{Menu, MenuItem},
+    tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
+    AppHandle, Emitter, Manager, RunEvent, WebviewUrl, WebviewWindowBuilder, WindowEvent,
+};
+
+/// Window labels of desktop decorations start with this prefix.
+const DECORATION_PREFIX: &str = "decoration-";
+const GALLERY: &str = "gallery";
+
+/// One decoration on the desktop. Sizes and positions are logical pixels.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+struct Decoration {
+    label: String,
+    kind: String,
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
+}
+
+#[derive(Default, Serialize, Deserialize)]
+struct Layout {
+    decorations: Vec<Decoration>,
+}
+
+struct AppState {
+    layout: Mutex<Layout>,
+}
+
+/* ---------------------------------------------------------------------
+ * Layout file
+ * ------------------------------------------------------------------- */
+
+fn layout_file(app: &AppHandle) -> Option<PathBuf> {
+    app.path().app_config_dir().ok().map(|dir| dir.join("layout.json"))
+}
+
+fn load_layout(app: &AppHandle) -> Layout {
+    layout_file(app)
+        .and_then(|path| fs::read_to_string(path).ok())
+        .and_then(|json| serde_json::from_str(&json).ok())
+        .unwrap_or_default()
+}
+
+fn save_layout(app: &AppHandle) {
+    let Some(path) = layout_file(app) else { return };
+    let state = app.state::<AppState>();
+    let json = {
+        let layout = state.layout.lock().unwrap();
+        serde_json::to_string_pretty(&*layout)
+    };
+    if let (Some(dir), Ok(json)) = (path.parent(), json) {
+        let _ = fs::create_dir_all(dir);
+        let _ = fs::write(path, json);
+    }
+}
+
+/// Applies `change` to the decoration with `label`. Returns true if it exists.
+fn update_decoration(app: &AppHandle, label: &str, change: impl FnOnce(&mut Decoration)) -> bool {
+    let state = app.state::<AppState>();
+    let mut layout = state.layout.lock().unwrap();
+    match layout.decorations.iter_mut().find(|d| d.label == label) {
+        Some(d) => {
+            change(d);
+            true
+        }
+        None => false,
+    }
+}
+
+fn notify_changed(app: &AppHandle) {
+    let _ = app.emit("decorations-changed", ());
+}
+
+/* ---------------------------------------------------------------------
+ * Windows
+ * ------------------------------------------------------------------- */
+
+/// Decoration ids are folder names: lowercase letters, digits and dashes.
+fn is_valid_kind(kind: &str) -> bool {
+    !kind.is_empty() && kind.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
+fn open_decoration_window(app: &AppHandle, d: &Decoration) -> tauri::Result<()> {
+    let url = WebviewUrl::App(format!("decoration.html?id={}", d.kind).into());
+    WebviewWindowBuilder::new(app, &d.label, url)
+        .title("DeskDecor")
+        .inner_size(d.width, d.height)
+        .min_inner_size(48.0, 48.0)
+        .position(d.x, d.y)
+        .transparent(true)
+        .decorations(false)
+        .shadow(false)
+        .resizable(true)
+        .skip_taskbar(true)
+        .always_on_bottom(true)
+        .focused(false)
+        .build()?;
+    Ok(())
+}
+
+fn show_gallery(app: &AppHandle) {
+    if let Some(window) = app.get_webview_window(GALLERY) {
+        let _ = window.unminimize();
+        let _ = window.show();
+        let _ = window.set_focus();
+        return;
+    }
+    let _ = WebviewWindowBuilder::new(app, GALLERY, WebviewUrl::App("gallery.html".into()))
+        .title("DeskDecor")
+        .inner_size(900.0, 640.0)
+        .min_inner_size(520.0, 420.0)
+        .center()
+        .build();
+}
+
+/* ---------------------------------------------------------------------
+ * Commands (called from web/core/app.js)
+ * ------------------------------------------------------------------- */
+
+#[tauri::command]
+fn add_decoration(
+    app: AppHandle,
+    state: tauri::State<'_, AppState>,
+    kind: String,
+    width: f64,
+    height: f64,
+) -> Result<Decoration, String> {
+    if !is_valid_kind(&kind) {
+        return Err(format!("invalid decoration id: {kind}"));
+    }
+    let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
+    let label = format!("{DECORATION_PREFIX}{stamp}");
+    let width = width.clamp(48.0, 2000.0);
+    let height = height.clamp(48.0, 2000.0);
+
+    // Near the centre of the main screen, nudged so new decorations don't stack exactly.
+    let count = state.layout.lock().unwrap().decorations.len() as f64;
+    let (mut x, mut y) = (200.0, 200.0);
+    if let Ok(Some(monitor)) = app.primary_monitor() {
+        let scale = monitor.scale_factor();
+        let size = monitor.size().to_logical::<f64>(scale);
+        let origin = monitor.position().to_logical::<f64>(scale);
+        let nudge = (count % 6.0) * 36.0;
+        x = origin.x + (size.width - width) / 2.0 + nudge;
+        y = origin.y + (size.height - height) / 2.0 + nudge;
+    }
+
+    let decoration = Decoration { label, kind, x, y, width, height };
+    open_decoration_window(&app, &decoration).map_err(|e| e.to_string())?;
+    state.layout.lock().unwrap().decorations.push(decoration.clone());
+    save_layout(&app);
+    notify_changed(&app);
+    Ok(decoration)
+}
+
+#[tauri::command]
+fn remove_decoration(app: AppHandle, state: tauri::State<'_, AppState>, label: String) -> Result<(), String> {
+    if !label.starts_with(DECORATION_PREFIX) {
+        return Err(format!("not a decoration window: {label}"));
+    }
+    if let Some(window) = app.get_webview_window(&label) {
+        let _ = window.close();
+    }
+    state.layout.lock().unwrap().decorations.retain(|d| d.label != label);
+    save_layout(&app);
+    notify_changed(&app);
+    Ok(())
+}
+
+#[tauri::command]
+fn remove_all_decorations(app: AppHandle, state: tauri::State<'_, AppState>) {
+    let removed: Vec<Decoration> = std::mem::take(&mut state.layout.lock().unwrap().decorations);
+    for d in removed {
+        if let Some(window) = app.get_webview_window(&d.label) {
+            let _ = window.close();
+        }
+    }
+    save_layout(&app);
+    notify_changed(&app);
+}
+
+#[tauri::command]
+fn list_decorations(state: tauri::State<'_, AppState>) -> Vec<Decoration> {
+    state.layout.lock().unwrap().decorations.clone()
+}
+
+#[tauri::command]
+fn open_gallery(app: AppHandle) {
+    show_gallery(&app);
+}
+
+/* ---------------------------------------------------------------------
+ * App
+ * ------------------------------------------------------------------- */
+
+fn main() {
+    tauri::Builder::default()
+        // A second launch just opens the gallery of the running app.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_gallery(app)))
+        .invoke_handler(tauri::generate_handler![
+            add_decoration,
+            remove_decoration,
+            remove_all_decorations,
+            list_decorations,
+            open_gallery
+        ])
+        // Remember where decorations are moved and how big they are.
+        .on_window_event(|window, event| {
+            let label = window.label().to_string();
+            if !label.starts_with(DECORATION_PREFIX) {
+                return;
+            }
+            let app = window.app_handle();
+            let scale = window.scale_factor().unwrap_or(1.0);
+            let changed = match event {
+                WindowEvent::Moved(position) => {
+                    let p = position.to_logical::<f64>(scale);
+                    update_decoration(app, &label, |d| {
+                        d.x = p.x;
+                        d.y = p.y;
+                    })
+                }
+                WindowEvent::Resized(size) if size.width > 0 && size.height > 0 => {
+                    let s = size.to_logical::<f64>(scale);
+                    update_decoration(app, &label, |d| {
+                        d.width = s.width;
+                        d.height = s.height;
+                    })
+                }
+                _ => false,
+            };
+            if changed {
+                save_layout(app);
+            }
+        })
+        .setup(|app| {
+            let handle = app.handle().clone();
+            let layout = load_layout(&handle);
+            let restore = layout.decorations.clone();
+            app.manage(AppState { layout: Mutex::new(layout) });
+
+            // Put back what was on the desktop last time; skip anything invalid.
+            for d in restore.iter().filter(|d| is_valid_kind(&d.kind) && d.label.starts_with(DECORATION_PREFIX)) {
+                let _ = open_decoration_window(&handle, d);
+            }
+
+            let gallery = MenuItem::with_id(app, "gallery", "Galeri / Gallery", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Çıkış / Quit", true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&gallery, &quit])?;
+
+            let mut tray = TrayIconBuilder::with_id("main")
+                .tooltip("DeskDecor")
+                .menu(&menu)
+                .show_menu_on_left_click(false)
+                .on_menu_event(|app, event| match event.id.as_ref() {
+                    "gallery" => show_gallery(app),
+                    "quit" => app.exit(0),
+                    _ => {}
+                })
+                .on_tray_icon_event(|tray, event| {
+                    if let TrayIconEvent::Click {
+                        button: MouseButton::Left,
+                        button_state: MouseButtonState::Up,
+                        ..
+                    } = event
+                    {
+                        show_gallery(tray.app_handle());
+                    }
+                });
+            if let Some(icon) = app.default_window_icon() {
+                tray = tray.icon(icon.clone());
+            }
+            tray.build(app)?;
+
+            if restore.is_empty() {
+                show_gallery(&handle);
+            }
+            Ok(())
+        })
+        .build(tauri::generate_context!())
+        .expect("error while building DeskDecor")
+        .run(|_app, event| {
+            // Closing the gallery keeps the app (and the decorations) running in the tray.
+            if let RunEvent::ExitRequested { code: None, api, .. } = event {
+                api.prevent_exit();
+            }
+        });
+}

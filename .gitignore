@@ -1,8 +1,10 @@
 # Dependencies
 node_modules/
 
-# Build output (npm run package)
+# Build output
 dist/
+src-tauri/target/
+src-tauri/gen/
 
 # Test artefacts
 test-results/
