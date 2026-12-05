@@ -14,10 +14,11 @@ Bir süs seç, masaüstüne koy, istediğin yere sürükle. Pencerelerinin arkas
 
 ## Süsler
 
-| Süs                                                                                    |                                                                                                                                                            |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/decorations/christmas-tree.png" width="150" alt="Yılbaşı Ağacı" />      | **Yılbaşı Ağacı**<br>Hasır sepette, dibinde hediyelerle gür bir köknar. Sıcak ışıklar yavaşça dalgalanır; tıklayınca ağaçtan aşağı bir ışık dalgası koşar. |
-| <img src="docs/decorations/new-year-countdown.png" width="150" alt="Yılbaşı Sayacı" /> | **Yılbaşı Sayacı**<br>Yeni yıla kalan gün, saat ve dakikayı sayan ahşap blok takvim. Sayı değişince blok yuvarlanır; gece yarısı konfeti ve yeni yıl.      |
+| Süs                                                                                    |                                                                                                                                                                                            |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <img src="docs/decorations/christmas-tree.png" width="150" alt="Yılbaşı Ağacı" />      | **Yılbaşı Ağacı**<br>Hasır sepette, dibinde hediyelerle gür bir köknar. Sıcak ışıklar yavaşça dalgalanır; tıklayınca ağaçtan aşağı bir ışık dalgası koşar.                                 |
+| <img src="docs/decorations/new-year-countdown.png" width="150" alt="Yılbaşı Sayacı" /> | **Yılbaşı Sayacı**<br>Yeni yıla kalan gün, saat ve dakikayı sayan ahşap blok takvim. Sayı değişince blok yuvarlanır; gece yarısı konfeti ve yeni yıl.                                      |
+| <img src="docs/decorations/snow-globe.png" width="150" alt="Kar Küresi" />             | **Kar Küresi**<br>Kırmızı lake tabanlı kürede kızağında Noel Baba ve ren geyiği. Kar yağar, ren geyiğinin nefesi buhar olur; tıklayınca kar savrulur ve kızak kürenin içinde bir tur atar. |
 
 Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 

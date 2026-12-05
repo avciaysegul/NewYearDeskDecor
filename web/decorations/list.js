@@ -11,6 +11,7 @@
   DD.decorationList = [
     'christmas-tree',
     'new-year-countdown',
+    'snow-globe',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
