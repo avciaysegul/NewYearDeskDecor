@@ -14,7 +14,9 @@
     onDesktopCount: (n) => (n ? `${n} on your desktop` : 'Nothing on your desktop yet'),
     removeAll: 'Remove all',
     emptyShelf: 'The shelf is empty for now.',
-    placeHint: 'Drag to move, use the corner to resize, right-click to remove.',
+    placeHint:
+      'Drag a decoration out of this window to drop it on your desktop. There, drag to move, use the corner to resize, right-click to remove.',
+    dropOutside: 'Drag outside this window to drop it on your desktop',
     removeFromDesktop: 'Remove from desktop',
     openGallery: 'Open gallery',
     resize: 'Resize',

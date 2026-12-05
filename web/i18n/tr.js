@@ -14,7 +14,9 @@
     onDesktopCount: (n) => (n ? `${n} süs masaüstünde` : 'Masaüstünde henüz süs yok'),
     removeAll: 'Hepsini kaldır',
     emptyShelf: 'Vitrin şimdilik boş.',
-    placeHint: 'Sürükleyerek taşı, köşesinden büyüt, sağ tıklayıp kaldır.',
+    placeHint:
+      'Bir süsü bu pencerenin dışına sürükleyip masaüstüne bırak. Masaüstünde sürükleyerek taşı, köşesinden büyüt, sağ tıklayıp kaldır.',
+    dropOutside: 'Masaüstüne bırakmak için pencerenin dışına sürükle',
     removeFromDesktop: 'Masaüstünden kaldır',
     openGallery: 'Galeriyi aç',
     resize: 'Boyutlandır',

@@ -130,6 +130,38 @@ describe('decorations', () => {
 });
 
 describe('gallery', () => {
+  test('dragging a decoration out of the window drops it (preview tab in a browser)', async () => {
+    if (!ids.length) return;
+    const { p, errors } = await open(page('gallery.html'));
+    const box = await p.locator('.display').first().boundingBox();
+    const popup = p.waitForEvent('popup', { timeout: 3000 });
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await p.mouse.down();
+    await p.mouse.move(box.x + box.width / 2 + 40, box.y + 40, { steps: 4 });
+    const ghost = await p.locator('.ghost').count();
+    await p.mouse.move(-30, -30, { steps: 4 });
+    await p.mouse.up();
+    const opened = await popup;
+    const url = opened.url();
+    await opened.close();
+    await p.close();
+    assert.equal(ghost, 1, 'a ghost follows the cursor');
+    assert.match(url, new RegExp(`decoration\\.html\\?id=${ids[0]}`));
+    assert.deepEqual(errors, []);
+  });
+
+  test('a click on a preview plays it instead of dragging', async () => {
+    if (!ids.length) return;
+    const { p, errors } = await open(page('gallery.html'));
+    let popups = 0;
+    p.on('popup', () => popups++);
+    await p.locator('.display').first().click();
+    await p.waitForTimeout(300);
+    await p.close();
+    assert.equal(popups, 0);
+    assert.deepEqual(errors, []);
+  });
+
   test('shows every decoration and switches language', async () => {
     const { p, errors } = await open(page('gallery.html'));
     const cards = await p.locator('.item').count();

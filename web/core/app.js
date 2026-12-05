@@ -21,13 +21,18 @@
       return DD.app.available ? tauri().core.invoke(cmd, args) : Promise.resolve(null);
     },
 
-    /** Opens a new desktop window with the decoration at its design size. */
-    addToDesktop(id) {
+    /**
+     * Opens a new desktop window with the decoration at its design size.
+     * `at` = { x, y } in screen coordinates (top-left of the window); centred on the screen if omitted.
+     */
+    addToDesktop(id, at) {
       const d = DD.getDecoration(id);
       return DD.app.invoke('add_decoration', {
         kind: id,
         width: d.size.width,
         height: d.size.height,
+        x: at ? Math.round(at.x) : null,
+        y: at ? Math.round(at.y) : null,
       });
     },
 

@@ -144,6 +144,8 @@ fn add_decoration(
     kind: String,
     width: f64,
     height: f64,
+    x: Option<f64>,
+    y: Option<f64>,
 ) -> Result<Decoration, String> {
     if !is_valid_kind(&kind) {
         return Err(format!("invalid decoration id: {kind}"));
@@ -153,17 +155,26 @@ fn add_decoration(
     let width = width.clamp(48.0, 2000.0);
     let height = height.clamp(48.0, 2000.0);
 
-    // Near the centre of the main screen, nudged so new decorations don't stack exactly.
-    let count = state.layout.lock().unwrap().decorations.len() as f64;
-    let (mut x, mut y) = (200.0, 200.0);
-    if let Ok(Some(monitor)) = app.primary_monitor() {
-        let scale = monitor.scale_factor();
-        let size = monitor.size().to_logical::<f64>(scale);
-        let origin = monitor.position().to_logical::<f64>(scale);
-        let nudge = (count % 6.0) * 36.0;
-        x = origin.x + (size.width - width) / 2.0 + nudge;
-        y = origin.y + (size.height - height) / 2.0 + nudge;
-    }
+    // Where it was dropped; otherwise near the centre of the main screen,
+    // nudged so new decorations don't stack exactly.
+    let (x, y) = match (x, y) {
+        (Some(x), Some(y)) => (x, y),
+        _ => {
+            let count = state.layout.lock().unwrap().decorations.len() as f64;
+            let mut at = (200.0, 200.0);
+            if let Ok(Some(monitor)) = app.primary_monitor() {
+                let scale = monitor.scale_factor();
+                let size = monitor.size().to_logical::<f64>(scale);
+                let origin = monitor.position().to_logical::<f64>(scale);
+                let nudge = (count % 6.0) * 36.0;
+                at = (
+                    origin.x + (size.width - width) / 2.0 + nudge,
+                    origin.y + (size.height - height) / 2.0 + nudge,
+                );
+            }
+            at
+        }
+    };
 
     let decoration = Decoration { label, kind, x, y, width, height };
     open_decoration_window(&app, &decoration).map_err(|e| e.to_string())?;

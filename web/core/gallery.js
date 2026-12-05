@@ -53,8 +53,82 @@
       item.appendChild(label);
       shelves.appendChild(item);
 
-      mounted.push(DD.mount(display, def.id));
+      const instance = DD.mount(display, def.id);
+      mounted.push(instance);
+      enableDrag(display, def, instance);
     }
+  }
+
+  /*
+   * Drag a decoration out of the gallery window to drop it on the desktop.
+   * The pointer is captured, so the gallery keeps getting events outside its window.
+   * A short press without moving is a click: the preview plays its interaction.
+   */
+  function enableDrag(display, def, instance) {
+    display.addEventListener('pointerdown', (down) => {
+      if (down.button !== 0) return;
+      display.setPointerCapture(down.pointerId);
+      let ghost = null;
+
+      const isOutside = (e) =>
+        e.clientX < 0 || e.clientY < 0 || e.clientX > window.innerWidth || e.clientY > window.innerHeight;
+
+      const move = (e) => {
+        if (!ghost && Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 6) {
+          ghost = makeGhost(display, def);
+          document.body.classList.add('dragging');
+        }
+        if (!ghost) return;
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+        ghost.classList.toggle('outside', isOutside(e));
+      };
+
+      const up = (e) => {
+        display.removeEventListener('pointermove', move);
+        display.removeEventListener('pointerup', up);
+        display.removeEventListener('pointercancel', up);
+        document.body.classList.remove('dragging');
+        if (!ghost) {
+          instance.pointer(e);
+          return;
+        }
+        ghost.remove();
+        if (e.type === 'pointercancel' || !isOutside(e)) return;
+        if (DD.app.available) {
+          // The decoration stands on the drop point: centred horizontally, its base at the cursor.
+          const { width, height } = def.size;
+          DD.app
+            .addToDesktop(def.id, { x: e.screenX - width / 2, y: e.screenY - height * 0.92 })
+            .then(refreshStatus);
+        } else {
+          window.open(`decoration.html?id=${encodeURIComponent(def.id)}`, '_blank');
+        }
+      };
+
+      display.addEventListener('pointermove', move);
+      display.addEventListener('pointerup', up);
+      display.addEventListener('pointercancel', up);
+    });
+  }
+
+  /** A snapshot of the preview that follows the cursor while dragging. */
+  function makeGhost(display, def) {
+    const rect = display.getBoundingClientRect();
+    const canvas = document.createElement('canvas');
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+    const c = canvas.getContext('2d');
+    for (const layer of display.querySelectorAll('canvas')) c.drawImage(layer, 0, 0, rect.width, rect.height);
+    const ghost = document.createElement('div');
+    ghost.className = 'ghost';
+    ghost.style.width = `${rect.width * 0.6}px`;
+    canvas.style.width = '100%';
+    const tip = document.createElement('span');
+    tip.textContent = DD.t('dropOutside');
+    ghost.append(canvas, tip);
+    document.body.appendChild(ghost);
+    return ghost;
   }
 
   function refreshStatus() {
