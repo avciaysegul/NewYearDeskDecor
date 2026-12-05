@@ -25,6 +25,7 @@ Galeriden bir süsü masaüstüne sürükle. Orada kalır: pencerelerinin arkas�
 | <img src="docs/decorations/new-year-countdown.png" width="140" alt="Yılbaşı Sayacı" /> | **Yılbaşı Sayacı**<br>Yeni yıla kalan gün, saat ve dakikayı sayan ahşap blok takvim; sayı değişince blok yuvarlanıp döner. Son on saniye tek tek sayılır, sonra konfeti ve 1 Ocak boyunca yeni yıl. **Tıklayınca:** bloklar hoplar.               |
 |       <img src="docs/decorations/snow-globe.png" width="140" alt="Kar Küresi" />       | **Kar Küresi**<br>Kırmızı lake tabanlı kürede kızağında Noel Baba ve ren geyiği. Kar yağar, ren geyiğinin nefesi soğukta buhar olur. **Tıklayınca:** kar savrulur, kızak kürenin içinde bir tur atar.                                             |
 |      <img src="docs/decorations/candy-cane.png" width="140" alt="Baston Şeker" />      | **Baston Şeker**<br>Kırmızı ve nane yeşili sarmal çizgili, el yapımı bir baston şeker; yeşil saten kurdele ve taze nane yapraklarıyla. Yüzeydeki şeker tanecikleri ışıkta parlar. **Tıklayınca:** sarmal döner, etrafa şeker pırıltıları dağılır. |
+|      <img src="docs/decorations/pine-wreath.png" width="140" alt="Çam Çelenk" />       | **Çam Çelenk**<br>Uçları kırağılı, kozalaklı, kırmızı meyveli ve kadife fiyonklu yuvarlak bir çam çelenk. Küçük sıcak ışıkları sırayla parlar, üstüne kar taneleri birikir. **Tıklayınca:** çelenk sarsılır, kar ve birkaç çam iğnesi dökülür.    |
 
 Yenileri yolda. Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 

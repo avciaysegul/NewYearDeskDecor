@@ -13,6 +13,7 @@
     'new-year-countdown',
     'snow-globe',
     'candy-cane',
+    'pine-wreath',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
