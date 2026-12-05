@@ -18,6 +18,7 @@
     'snowman',
     'hot-chocolate',
     'gingerbread-house',
+    'gift-boxes',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
