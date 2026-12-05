@@ -7,6 +7,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
+import vm from 'node:vm';
 import { chromium } from 'playwright';
 import { decorationIds, loadProject, path, read, versions } from '../tools/lib/project.mjs';
 
@@ -87,6 +88,32 @@ describe('project', () => {
     assert.ok(caps.windows.includes(`${prefix}*`), `capabilities should allow "${prefix}*"`);
     assert.ok(caps.windows.includes('gallery'));
   });
+});
+
+describe('isolation', () => {
+  // Every decoration is its own world: its file may only register itself.
+  for (const id of ids) {
+    test(`${id}: registers only itself and leaks no globals`, () => {
+      const sandbox = { console, navigator: { language: 'en' } };
+      sandbox.window = sandbox;
+      vm.createContext(sandbox);
+      for (const rel of ['web/core/deskdecor.js', 'web/i18n/tr.js', 'web/i18n/en.js']) {
+        vm.runInContext(read(rel), sandbox, { filename: rel });
+      }
+      const globalsBefore = Object.keys(sandbox).sort();
+      const coreBefore = Object.keys(sandbox.DeskDecor).sort();
+
+      vm.runInContext(read(`web/decorations/${id}/decoration.js`), sandbox);
+
+      assert.deepEqual(Object.keys(sandbox).sort(), globalsBefore, 'no new globals');
+      assert.deepEqual(Object.keys(sandbox.DeskDecor).sort(), coreBefore, 'no changes to the core');
+      assert.deepEqual(
+        Array.from(sandbox.DeskDecor.decorations, (d) => d.id),
+        [id],
+        'registers exactly one decoration, with the id of its folder',
+      );
+    });
+  }
 });
 
 describe('template', () => {
