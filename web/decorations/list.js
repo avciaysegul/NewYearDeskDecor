@@ -17,6 +17,7 @@
     'pine-garland',
     'snowman',
     'hot-chocolate',
+    'gingerbread-house',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
