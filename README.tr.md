@@ -1,79 +1,47 @@
 <div align="center">
 
-# ❄️ Ayaz
+<img src="src-tauri/icons/128x128@2x.png" width="96" height="96" alt="" />
 
-**Kar yağışı, yılbaşı geri sayımı ve gece yarısı havai fişekleriyle sıcacık kış duvar kâğıtları koleksiyonu.**
+# DeskDecor
 
-[Lively Wallpaper](https://www.rocksdanister.com/lively/) · [Wallpaper Engine](https://store.steampowered.com/app/431960/Wallpaper_Engine/) · tarayıcı
+**Windows masaüstün için canlı yılbaşı süsleri.**
 
-[English](README.md) · [Sahneler](#sahneler) · [Kurulum](#kurulum) · [Ayarlar](#ayarlar) · [Katkı](#katkı)
+Bir süs seç, masaüstüne koy, istediğin yere sürükle. Pencerelerinin arkasında, orada kalır.
 
-![Ayaz — Yayla sahnesi](docs/aurora.jpg)
+[English](README.md) · [Süsler](#süsler) · [Kurulum](#kurulum) · [Kullanım](#kullanım) · [Katkı](#katkı)
 
 </div>
 
-## Özellikler
+## Süsler
 
-- **İsimle seçilen sahneler**: tek duvar kâğıdı, birçok dünya, hepsi aynı ayarlarda
-- **Canlı kar yağışı**: derinlik hissi, rüzgâr ve imleçten kaçan kar taneleri
-- **Yılbaşı geri sayımı**: son dakikada büyük bir on saniyelik finale dönüşür
-- **Gece yarısı havai fişekleri**: 00:00'da kendiliğinden başlar, 1 Ocak boyunca sürer; tıklayınca da patlar
-- **Türkçe ve İngilizce** arayüz
-- **Hafif ve gizli**: sadece HTML, CSS ve JavaScript; internet bağlantısı veya takip yok
-- **Performans modu**: dizüstü bilgisayarlar için 30 fps ve daha hafif çizim
-- Her yıl kendiliğinden çalışır
+| Süs               |                |
+| ----------------- | -------------- |
+| **Yılbaşı Ağacı** | _tasarlanıyor_ |
 
-## Sahneler
-
-| Sahne                                                                                       |                                    |
-| :------------------------------------------------------------------------------------------ | :--------------------------------- |
-| **Yayla**<br>Karlı tepeler ve çam ormanı.<br>Gökyüzü: Kuzey ışıkları, Mehtap, Alacakaranlık | ![Yayla](scenes/yayla/preview.jpg) |
-| **Kar Küresi**                                                                              | _yakında_                          |
-
-Aklında bir sahne mi var? [Öner](https://github.com/avciaysegul/ayaz-wallpaper/issues/new?template=scene_request.yml).
+Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
 
 ## Kurulum
 
-[Son sürümden](https://github.com/avciaysegul/ayaz-wallpaper/releases/latest) **`ayaz-vX.Y.Z.zip`** dosyasını indir.
+1. [Son sürümden](https://github.com/avciaysegul/deskdecor/releases/latest) **`DeskDecor_x.y.z_x64-setup.exe`** dosyasını indir (birkaç MB).
+2. Çalıştır. Uygulama imzalı olmadığı için Windows _“Bilgisayarınız korundu”_ uyarısı gösterebilir: **Ek bilgi → Yine de çalıştır**'ı seç.
+3. Galeri açılır. **Masaüstüne koy**'a tıkla.
 
-### Lively Wallpaper (ücretsiz)
+Windows 10 veya 11 gerekir (Windows'la gelen Edge WebView2'yi kullanır).
 
-1. [Lively Wallpaper](https://www.rocksdanister.com/lively/)'ı sitesinden ya da Microsoft Store'dan kur.
-2. İndirdiğin zip dosyasını Lively penceresine sürükle (ya da **+ Add Wallpaper → Browse** ile zip'i seç).
-3. Duvar kâğıdı olarak ayarla. Sahne ve ayarlar için Lively'de sağ tıklayıp **Customize**'ı seç.
+## Kullanım
 
-> Kar tanelerinin fareye tepki vermesi için: **Lively Settings → Wallpaper → Wallpaper Input → Mouse**.
+- **Taşı**: süsü sürükle.
+- **Boyutlandır**: üzerine gelince beliren köşeden sürükle.
+- **Oyna**: tıkla, her süs kendince karşılık verir.
+- **Kaldır**: sağ tık → _Masaüstünden kaldır_.
+- **Galeri**: sistem tepsisindeki DeskDecor simgesine tıkla. Galeriyi kapatınca süsler masaüstünde kalır; tepsi menüsündeki _Çıkış_ her şeyi kapatır.
 
-### Wallpaper Engine
-
-1. Zip'i `…\steamapps\common\wallpaper_engine\projects\myprojects\ayaz\` içine çıkart.
-2. Wallpaper Engine'i yeniden başlat. _Ayaz_ **Installed** listesinde görünür.
-
-### Tarayıcıda
-
-Zip'i çıkart ve `index.html`'i aç. Fareyi oynatınca sağ altta ⚙️ belirir. Tam ekran için <kbd>F11</kbd>.
-
-## Ayarlar
-
-| Ayar                                   | Seçenekler                   | Varsayılan                               |
-| -------------------------------------- | ---------------------------- | ---------------------------------------- |
-| Sahne                                  | Yayla, …                     | Yayla                                    |
-| Dil                                    | Sistem, Türkçe, English      | Sistem                                   |
-| Kar yoğunluğu                          | 0 – 100                      | 55                                       |
-| Rüzgâr                                 | –50 (sol) – 50 (sağ)         | 10                                       |
-| Konum                                  | Otomatik, Orta, Üst, Sağ alt | Otomatik (her sahne en uygun yeri seçer) |
-| Yazı boyutu                            | %60 – %150                   | %100                                     |
-| Geri sayım · Saniyeler · Saat ve tarih | açık / kapalı                | açık                                     |
-| Havai fişekler                         | açık / kapalı                | açık                                     |
-| Fare etkileşimi                        | açık / kapalı                | açık                                     |
-| Performans modu                        | açık / kapalı                | kapalı                                   |
-
-Sahnelerin kendi ayarları da olabilir; örneğin _Yayla_'nın gökyüzü. **Gece yarısını önizle** düğmesi yılbaşına on saniye kalana atlar.
+DeskDecor bir sonraki açılışta süsleri bıraktığın yere geri koyar. İnternete bağlanmaz, hiçbir veri toplamaz.
 
 ## Katkı
 
-Hata bildirimleri, sahne fikirleri, çeviriler ve yeni sahneler memnuniyetle karşılanır: [CONTRIBUTING.md](CONTRIBUTING.md).
-Projenin yapısı ve kuralları [AGENTS.md](AGENTS.md)'de, tasarım dili [DESIGN.md](DESIGN.md)'de.
+Yeni süsler, çeviriler ve hata bildirimleri memnuniyetle karşılanır: [CONTRIBUTING.md](CONTRIBUTING.md).
+Projenin yapısı [AGENTS.md](AGENTS.md)'de, süslerin nasıl görünüp hareket edeceği [DESIGN.md](DESIGN.md)'de.
 
 ## Lisans
 

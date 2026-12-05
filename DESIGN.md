@@ -1,98 +1,87 @@
 # DESIGN.md
 
-The design language of **Ayaz**. Every scene follows it, so the collection feels like one product.
+The design language of **DeskDecor**. Every decoration follows it, so the collection feels like one set of ornaments.
+
+## The idea
+
+A decoration is a small object that someone chose to put on their desk. It sits on top of _their_ wallpaper — a photo, a game, plain black, bright white — so it has to look good on anything, and it is seen for hours. It should feel like a crafted miniature: warm light, soft materials, a little life.
 
 ## Principles
 
-1. **Calm first.** A wallpaper is seen for hours. Motion is slow and soft; nothing demands attention except the New Year moment.
-2. **The desktop comes first.** Icons and windows sit on top of the wallpaper. Keep the top-left area (≈ 25 % × 60 % of the screen) dark and quiet so desktop icons stay readable.
-3. **One idea per scene.** A scene has a single focal point (a globe, a window, a fire). Everything else supports it.
-4. **Crafted, not cartoonish.** Silhouettes, soft gradients and light — no outlines, no clip-art, no emoji.
-5. **Light is the hero.** Moonlight, window glow, aurora, embers, fireworks: each scene is built around one light source.
+1. **An object, not a widget.** No frames, panels, cards or backgrounds behind it. The canvas is transparent; only the object is painted.
+2. **Light is the hero.** Each decoration has one light source — tree lights, a candle flame, windows in a snow globe — and that light is what moves.
+3. **Calm motion.** Seen for hours: slow breathing, gentle twinkle, drifting snow. Fast motion only as a short answer to a click.
+4. **Crafted, not clip-art.** Shading, soft highlights, subtle texture; no black outlines, no flat emoji shapes.
+5. **Reads on any wallpaper.** A soft, warm glow and a faint contact shadow give the object an edge on dark and light backgrounds. Avoid large pure-black or pure-white areas.
 
 ## Colour
 
-- Each scene has **one palette of at most 6 colours**: 3 for the sky or background, 2 for silhouettes, 1 accent.
-- Backgrounds stay dark: average luminance under 20 %, so white HUD text always reaches at least **4.5 : 1** contrast.
-- The **accent** colours the HUD details (labels, “Happy New Year”, panel switches). Only one accent per scene.
-- Snow is never pure white on the background: use the scene’s snow tint with 35–95 % opacity, depending on depth.
-- Warm scenes (fire, window glow) keep their warmth inside the light source; the edges of the screen stay cool and dark.
+A shared palette keeps the collection together. Each decoration uses a few of these plus its own details.
 
-## Typography (shared HUD)
+| Name      | Hex       | Use                       |
+| --------- | --------- | ------------------------- |
+| Evergreen | `#1f3a33` | pine needles, leaves      |
+| Deep pine | `#0f1f1b` | shadows in greenery       |
+| Ember     | `#ffb25c` | warm light, flames, bulbs |
+| Brass     | `#d8b26a` | metal, stars, ornaments   |
+| Berry     | `#b8262d` | ribbons, berries, Santa   |
+| Frost     | `#eaf0ee` | snow, highlights          |
+| Walnut    | `#3b2a22` | wood, bases               |
 
-- System fonts only: Segoe UI Variable → Segoe UI → system-ui.
-- Numbers: weight 200, tabular figures, large (≈ 6.6 vw).
-- Labels: weight 500, uppercase, letter-spacing 0.3–0.42 em, muted colour.
-- Turkish uppercase must be correct (`i → İ`): always set `lang` on `<html>`.
-- Scenes do not draw their own text, except where text is part of the world (a shop sign, for example).
+## Size
 
-## Layout
-
-- The HUD sits in one of three places: **center**, **top**, **bottom right**. A scene picks a default that does not cover its focal point.
-- Keep the focal point inside the middle 60 % of the screen width.
-- Design for **16:9 at 1920×1080** first, then check 1366×768, 2560×1440, 3440×1440 (ultrawide) and 1080×1920 (vertical monitor). Nothing important may be cropped.
+- Design size (`size`) between **160 and 420 px** on the long side; it is also the size of a new desktop window.
+- Draw with `env.scale` so the decoration looks the same from 50 % to 200 %.
+- Leave a margin of about 6 % around the object for its glow; nothing touches the window edge.
+- The object stands on the bottom of its box (it rests on the desk), centred horizontally.
 
 ## Motion
 
-| Thing                                   | Rule                                                      |
-| --------------------------------------- | --------------------------------------------------------- |
-| Ambient motion (aurora, flames, lights) | cycles of 3 s or longer                                   |
-| Snow                                    | 20–100 px/s fall speed, gentle sway, never straight lines |
-| Twinkle / flicker                       | under 3 flashes per second, never full-screen             |
-| Interaction feedback                    | responds within one frame, settles in under 1.5 s         |
-| Fireworks                               | only at New Year or on a click; flash brightness capped   |
+| Thing                   | Rule                                          |
+| ----------------------- | --------------------------------------------- |
+| Ambient (lights, flame) | cycles of 1.5 s or longer, small amplitude    |
+| Twinkle / flicker       | under 3 flashes per second, never all at once |
+| Snow and particles      | slow (20–60 px/s at design size), soft edges  |
+| Click response          | starts within one frame, settles within 3 s   |
 
-- Respect `prefers-reduced-motion`: fewer particles and no pulsing.
-- Nothing flashes the whole screen. This protects people with photosensitive epilepsy.
+- With `env.reducedMotion`, time runs slower; avoid pulsing and flashing.
+- Nothing flashes the whole object — this protects people with photosensitive epilepsy.
 
-## Layers
+## Performance
 
-From back to front:
+A decoration runs all day next to the user’s work.
 
-1. **sky** (static) — background: sky, wall, gradient. Drawn once in `resize()`.
-2. **back** (animated) — ambient motion behind the landscape: aurora, distant lights, flames. Fireworks are drawn on top of it.
-3. **mid** (static) — landscape, room, objects. Drawn once in `resize()`; hides the firework launch.
-4. **HUD** — countdown and clock (HTML).
-5. **front** (animated) — shared snow first, then foreground effects: glass fog, globe reflections.
-
-Anything that does not move belongs to the static layer.
-
-## Performance budget
-
-- **60 fps** on integrated graphics at 1920×1080; under **10 % CPU** on a mid-range laptop.
-- Per frame: at most ~1 200 particles in normal mode, half in performance mode.
-- No `ctx.filter`, `shadowBlur` or new gradients inside the frame loop — pre-render them to sprites.
-- Performance mode: device pixel ratio 1, 30 fps, half particles, simpler effects.
-- The wallpaper pauses when the host hides it; scenes must not use timers that keep running.
+- Static parts are drawn once in `resize()` on `ctx.base`; `draw()` only paints what moves.
+- No gradients, `ctx.filter` or `shadowBlur` inside `draw()` — pre-render sprites with `env.util.canvas()`.
+- At most ~300 particles; half with `env.performance`.
+- Target: under 2 % CPU per decoration on a mid-range laptop.
 
 ## Naming
 
-- Scenes get **one or two Turkish words** with a clear image: _Yayla_, _Kar Küresi_, _Buğu_, _Ocak Başı_. _Ayaz_ is the name of the collection, not of a scene.
-- Each name has an English counterpart for the English interface.
-- The folder id is the Turkish name in lowercase ascii kebab-case: `Kar Küresi → kar-kuresi`, `Ocak Başı → ocak-basi`.
+- Turkish and English names, both shown in the gallery: _Yılbaşı Ağacı / Christmas Tree_.
+- The id is the English name in kebab-case: `christmas-tree`, `snow-globe`.
 
-## Scene brief (agree before coding)
+## Decoration brief (agree before coding)
 
-Every new scene starts with a short brief that the maintainer approves, usually in a
-[scene request issue](.github/ISSUE_TEMPLATE/scene_request.yml):
+Every decoration starts with a short brief that the maintainer approves, usually in a
+[decoration request](.github/ISSUE_TEMPLATE/decoration_request.yml):
 
 ```
-Name:          Kar Küresi / Snow Globe
-Focal point:   a glass globe with a tiny snowy village inside
-Light source:  warm windows of the village
-Palette:       #05070f #0d1a2e #1d3352 · #0a0f1a #141d2e · accent #ffd59a
-Motion:        snow settles inside the globe; slow reflections on the glass
-Interaction:   click the globe → it shakes and the snow swirls
-HUD position:  top (globe is in the center)
+Name:          Yılbaşı Ağacı / Christmas Tree
+Object:        a full, slightly irregular fir in a woven basket, star on top
+Light source:  warm string lights wound around the tree
+Motion:        lights breathe in slow waves; the star glints now and then
+Interaction:   click → the lights run a quick chase, then settle
+Size:          260 × 380
 Sketch:        (image)
 ```
 
-## Checklist before a scene is done
+## Checklist before a decoration is done
 
-- [ ] Matches the approved brief
-- [ ] Top-left area stays quiet; desktop icons readable
-- [ ] HUD readable in every position
-- [ ] Looks right in all five screen sizes above
-- [ ] Both languages, performance mode, reduced motion
-- [ ] 60 fps, no console errors, no leaks when switching scenes
-- [ ] `preview.jpg` taken at 1920×1080
+- [ ] Matches the approved brief and sketch
+- [ ] Looks right on a dark, a light and a busy photo wallpaper
+- [ ] Looks right at 50 %, 100 % and 200 %
+- [ ] Calm when idle; click response settles
+- [ ] Works with performance mode and reduced motion
+- [ ] No console errors; `npm test` passes
+- [ ] `docs/decorations/<id>.png` taken with `npm run screenshots -- <id>`

@@ -1,56 +1,55 @@
-# Contributing to Ayaz
+# Contributing to DeskDecor
 
-Thank you for wanting to make Ayaz better! Bug reports, scene ideas, translations and code are all welcome.
+Thank you for wanting to make DeskDecor better! Decorations, translations, bug reports and code are all welcome.
 
 ## Ways to help
 
-- **Report a bug** — open a [bug report](https://github.com/avciaysegul/ayaz-wallpaper/issues/new?template=bug_report.yml) with a screenshot and your setup.
-- **Suggest a scene** — open a [scene request](https://github.com/avciaysegul/ayaz-wallpaper/issues/new?template=scene_request.yml). It becomes the scene brief.
-- **Translate** — add a language in `src/i18n/` (see [AGENTS.md](AGENTS.md#common-tasks)).
-- **Build a scene or fix something** — read on.
+- **Report a bug** — open a [bug report](https://github.com/avciaysegul/deskdecor/issues/new?template=bug_report.yml) with your Windows version and a screenshot.
+- **Suggest a decoration** — open a [decoration request](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml). It becomes the decoration brief.
+- **Translate** — add a language in `web/i18n/` (copy `en.js`).
+- **Build a decoration or fix something** — read on.
 
 ## Before you start
 
-1. Read [AGENTS.md](AGENTS.md) (how the project works) and [DESIGN.md](DESIGN.md) (how it should look and feel).
-2. For a new scene, wait until its brief is approved in the issue. This saves you from building something that does not fit the collection.
-3. For larger engine changes, open an issue first and describe the plan.
+1. Read [AGENTS.md](AGENTS.md) (how the project works) and [DESIGN.md](DESIGN.md) (how decorations look and move).
+2. For a new decoration, wait until its brief is approved in the issue.
+3. For changes to the core or the desktop app, open an issue first and describe the plan.
 
 ## Setup
 
-You need [Node.js](https://nodejs.org/) 22 or newer and Git.
+You need [Node.js](https://nodejs.org/) 22+ and Git. [Rust](https://rustup.rs) is only needed to run or build the desktop app.
 
 ```bash
-git clone https://github.com/avciaysegul/ayaz-wallpaper.git
-cd ayaz-wallpaper
+git clone https://github.com/avciaysegul/deskdecor.git
+cd deskdecor
 npm install
 npx playwright install chromium
 ```
 
-Open `index.html` in Chrome or Edge to see the wallpaper. No server or build step is needed.
+Open `web/gallery.html` in Chrome or Edge: that is the gallery with live previews. `web/decoration.html?id=<id>` shows one decoration on its own.
 
-## Making a scene
+## Making a decoration
 
 ```bash
-npm run new-scene -- "Kar Küresi" "Snow Globe"
+npm run new-decoration -- "Kar Küresi" "Snow Globe"
 ```
 
-This creates `scenes/kar-kuresi/scene.js` from the template, registers it in `index.html` and updates the host files.
-Open `index.html?scene=kar-kuresi`, build the scene, then:
+This creates `web/decorations/snow-globe/decoration.js` from the template and adds it to the gallery. Build it, then:
 
 ```bash
-npm run screenshots -- kar-kuresi
+npm run screenshots -- snow-globe
 npm run lint
 npm test
 ```
 
-Add the scene to the tables in `README.md` and `README.tr.md`.
+Add it to the tables in `README.md` and `README.tr.md`.
 
 ## Pull requests
 
-- One topic per pull request; keep scene changes and engine changes apart.
+- One topic per pull request; keep decoration changes and core or app changes apart.
 - Fill in the checklist in the pull request template.
-- Commit messages: short, present tense, with a scope — `scene(kar-kuresi): shake on click`, `core(hud): fix seconds in Turkish`.
-- CI runs lint, the manifest check, the smoke tests and packaging. It must be green before merging.
+- Commit messages: short, present tense, with a scope — `decoration(snow-globe): shake on click`.
+- CI runs lint and tests, and builds the Windows app. It must be green before merging.
 
 ## Code of conduct
 
