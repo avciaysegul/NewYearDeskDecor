@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  The README hero: decorations on a made-up desktop. Rendered by `npm run screenshots`.
+  Each decoration runs in its own transparent frame, like on a real desktop.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1600px;
+        height: 900px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background:
+          radial-gradient(60% 50% at 78% 18%, rgba(255, 196, 140, 0.35), transparent 70%),
+          radial-gradient(90% 70% at 20% 0%, #3c4f86 0%, transparent 70%),
+          linear-gradient(180deg, #24305a 0%, #1a2244 45%, #2a2040 100%);
+      }
+      .icons {
+        position: absolute;
+        left: 22px;
+        top: 22px;
+        display: grid;
+        gap: 26px;
+      }
+      .icons i {
+        display: block;
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+      iframe {
+        position: absolute;
+        border: 0;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="icons"><i></i><i></i><i></i><i></i><i></i></div>
+    <iframe id="tree" style="right: 110px; bottom: 40px; width: 364px; height: 532px"></iframe>
+    <iframe id="globe" style="right: 520px; bottom: 50px; width: 252px; height: 306px"></iframe>
+    <iframe id="countdown" style="right: 830px; bottom: 56px; width: 345px; height: 230px"></iframe>
+    <script>
+      // The language comes from the browser (screenshots.mjs sets the locale).
+      for (const [id, deco] of [
+        ['tree', 'christmas-tree'],
+        ['globe', 'snow-globe'],
+        ['countdown', 'new-year-countdown'],
+      ]) {
+        document.getElementById(id).src = `../web/decoration.html?id=${deco}&transparent=1`;
+      }
+    </script>
+  </body>
+</html>
