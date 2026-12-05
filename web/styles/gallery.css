@@ -29,14 +29,10 @@ body {
   flex-direction: column;
   min-height: 100vh;
   background:
-    radial-gradient(
-      90% 60% at 50% -10%,
-      rgba(var(--lamp), 0.16),
-      transparent 70%
-    ),
+    radial-gradient(90% 60% at 50% -10%, rgba(var(--lamp), 0.16), transparent 70%),
     linear-gradient(180deg, var(--wall) 0%, var(--wall-deep) 100%);
   color: var(--frost);
-  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -53,7 +49,7 @@ body {
 
 h1 {
   margin: 0;
-  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
   font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -81,7 +77,7 @@ h1 {
   font-size: 13px;
   cursor: pointer;
 }
-.lang button[aria-pressed="true"] {
+.lang button[aria-pressed='true'] {
   background: rgba(255, 255, 255, 0.12);
   color: var(--frost);
 }
@@ -111,28 +107,19 @@ main {
   width: 100%;
   max-height: 300px;
   margin: 0 auto;
-  background: radial-gradient(
-    60% 55% at 50% 72%,
-    rgba(var(--lamp), 0.16),
-    transparent 75%
-  );
+  background: radial-gradient(60% 55% at 50% 72%, rgba(var(--lamp), 0.16), transparent 75%);
 }
 
 /* The walnut shelf under each decoration. */
 .display::after {
-  content: "";
+  content: '';
   position: absolute;
   left: -14px;
   right: -14px;
   bottom: -14px;
   height: 14px;
   border-radius: 2px;
-  background: linear-gradient(
-    180deg,
-    var(--walnut-edge) 0 2px,
-    var(--walnut) 2px 70%,
-    #231811 100%
-  );
+  background: linear-gradient(180deg, var(--walnut-edge) 0 2px, var(--walnut) 2px 70%, #231811 100%);
   box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
 }
 

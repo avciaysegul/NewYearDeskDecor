@@ -8,6 +8,4 @@
 *.gif  binary
 *.webp binary
 *.zip  binary
-
-# Generated files: collapse them in GitHub diffs
-hosts/*.json linguist-generated=true
+*.ico  binary

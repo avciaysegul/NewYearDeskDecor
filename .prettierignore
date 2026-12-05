@@ -1,7 +1,9 @@
-dist/
-hosts/
 node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
 test-results/
 package-lock.json
-*.jpg
 *.png
+*.jpg
+*.ico

@@ -6,37 +6,38 @@ const recommended = Object.fromEntries(
   [...builtinRules].filter(([, rule]) => rule.meta?.docs?.recommended).map(([name]) => [name, 'error']),
 );
 
-const browserGlobals = Object.fromEntries(
-  [
-    'window',
-    'document',
-    'navigator',
-    'location',
-    'localStorage',
-    'performance',
-    'requestAnimationFrame',
-    'setTimeout',
-    'clearTimeout',
-    'Intl',
-    'URLSearchParams',
-    'Element',
-    'globalThis',
-    'console',
-  ].map((g) => [g, 'readonly']),
-);
+const readonly = (names) => Object.fromEntries(names.map((n) => [n, 'readonly']));
 
-const nodeGlobals = Object.fromEntries(
-  ['process', 'console', 'Buffer', 'URL', 'URLSearchParams', 'globalThis'].map((g) => [g, 'readonly']),
-);
+const browser = readonly([
+  'window',
+  'document',
+  'navigator',
+  'location',
+  'localStorage',
+  'performance',
+  'console',
+  'requestAnimationFrame',
+  'setTimeout',
+  'clearTimeout',
+  'URLSearchParams',
+  'Element',
+  'ResizeObserver',
+  'IntersectionObserver',
+  'getComputedStyle',
+  'matchMedia',
+  'globalThis',
+]);
+
+const node = readonly(['process', 'console', 'Buffer', 'URL', 'URLSearchParams', 'globalThis']);
 
 export default [
-  { ignores: ['node_modules/**', 'dist/**', 'test-results/**'] },
+  { ignores: ['node_modules/**', 'dist/**', 'src-tauri/target/**', 'src-tauri/gen/**', 'test-results/**'] },
   {
-    files: ['src/**/*.js', 'scenes/**/*.js'],
+    files: ['web/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
-      globals: { ...browserGlobals, Ayaz: 'writable' },
+      globals: { ...browser, DeskDecor: 'writable' },
     },
     rules: {
       ...recommended,
@@ -48,12 +49,12 @@ export default [
   },
   {
     files: ['tools/**/*.mjs', 'tests/**/*.mjs', 'eslint.config.js'],
-    languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: nodeGlobals },
+    languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: node },
     rules: { ...recommended, 'no-unused-vars': ['error', { args: 'none' }], 'prefer-const': 'error' },
   },
   {
     // Code passed to page.evaluate() runs in the browser.
     files: ['tests/**/*.mjs'],
-    languageOptions: { globals: { ...browserGlobals, Ayaz: 'readonly' } },
+    languageOptions: { globals: browser },
   },
 ];

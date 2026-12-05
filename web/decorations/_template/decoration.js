@@ -18,14 +18,14 @@
  * - The background stays transparent: only the decoration itself is painted.
  */
 (function (root) {
-  "use strict";
+  'use strict';
 
   const DD = (root.DeskDecor = root.DeskDecor || {});
 
   DD.registerDecoration({
-    id: "__ID__",
-    name: { tr: "__NAME_TR__", en: "__NAME_EN__" },
-    description: { tr: "Kısa bir açıklama.", en: "A short description." },
+    id: '__ID__',
+    name: { tr: '__NAME_TR__', en: '__NAME_EN__' },
+    description: { tr: 'Kısa bir açıklama.', en: 'A short description.' },
 
     // Design size in CSS pixels; also the size of a new desktop window.
     size: { width: 220, height: 220 },
@@ -41,8 +41,8 @@
       const s = env.scale;
       const cx = env.W / 2;
       const cy = env.H / 2;
-      env.util.glow(c, cx, cy, 90 * s, "rgba(255, 200, 120, 0.25)");
-      c.fillStyle = "#d8b26a";
+      env.util.glow(c, cx, cy, 90 * s, 'rgba(255, 200, 120, 0.25)');
+      c.fillStyle = '#d8b26a';
       c.beginPath();
       c.arc(cx, cy, 40 * s, 0, Math.PI * 2);
       c.fill();
@@ -73,4 +73,4 @@
     /** Free anything created in setup(). */
     dispose() {},
   });
-})(typeof window !== "undefined" ? window : globalThis);
+})(typeof window !== 'undefined' ? window : globalThis);

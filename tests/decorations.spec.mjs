@@ -1,0 +1,144 @@
+// Tests: project consistency, the template, every decoration and the gallery.
+//
+//   npm test
+//
+// Needs Playwright's Chromium once: npx playwright install chromium
+// (or set DESKDECOR_CHROME to an installed Chrome / Edge).
+import { after, before, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+import { decorationIds, loadProject, path, read, versions } from '../tools/lib/project.mjs';
+
+const MIN_FPS = Number(process.env.DESKDECOR_MIN_FPS || 15); // headless CI renders on the CPU
+const page = (file, query = '') => `${pathToFileURL(path('web', file)).href}${query}`;
+const ids = decorationIds();
+
+let browser;
+before(async () => {
+  browser = await chromium.launch(
+    process.env.DESKDECOR_CHROME ? { executablePath: process.env.DESKDECOR_CHROME } : {},
+  );
+});
+after(async () => browser?.close());
+
+async function open(url, viewport = { width: 900, height: 640 }) {
+  const p = await browser.newPage({ viewport });
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await p.goto(url);
+  await p.waitForTimeout(700);
+  return { p, errors };
+}
+
+const fps = (p) =>
+  p.evaluate(
+    () =>
+      new Promise((resolve) => {
+        let frames = 0;
+        const start = performance.now();
+        const tick = () => {
+          frames++;
+          if (performance.now() - start < 1000) requestAnimationFrame(tick);
+          else resolve(frames);
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
+
+/** True if any canvas inside `selector` has at least one non-transparent pixel. */
+const paints = (p, selector) =>
+  p.evaluate((sel) => {
+    for (const c of document.querySelectorAll(`${sel} canvas`)) {
+      const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
+    }
+    return false;
+  }, selector);
+
+describe('project', () => {
+  test('versions match everywhere', () => {
+    const v = versions();
+    assert.equal(new Set(Object.values(v)).size, 1, `versions differ: ${JSON.stringify(v)}`);
+  });
+
+  test('tr and en have the same keys', () => {
+    const { i18n } = loadProject();
+    assert.deepEqual(Object.keys(i18n.tr).sort(), Object.keys(i18n.en).sort());
+  });
+
+  test('every listed decoration is registered with names, description and size', () => {
+    const DD = loadProject();
+    assert.deepEqual(
+      Array.from(DD.decorations, (d) => d.id),
+      ids,
+    );
+    for (const d of DD.decorations) {
+      assert.ok(d.name.tr && d.name.en, `${d.id}: names`);
+      assert.ok(d.description?.tr && d.description?.en, `${d.id}: description`);
+    }
+  });
+
+  test('the app allows exactly the windows it creates', () => {
+    const rust = read('src-tauri/src/main.rs');
+    const caps = JSON.parse(read('src-tauri/capabilities/default.json'));
+    const prefix = rust.match(/DECORATION_PREFIX: &str = "([^"]+)"/)[1];
+    assert.ok(caps.windows.includes(`${prefix}*`), `capabilities should allow "${prefix}*"`);
+    assert.ok(caps.windows.includes('gallery'));
+  });
+});
+
+describe('template', () => {
+  test('a decoration made from the template runs', async () => {
+    const code = read('web/decorations/_template/decoration.js')
+      .replaceAll('__ID__', 'template-check')
+      .replaceAll('__NAME_TR__', 'Şablon')
+      .replaceAll('__NAME_EN__', 'Template');
+    const { p, errors } = await open(page('gallery.html'));
+    await p.evaluate((src) => {
+      new Function(src)();
+      const el = document.createElement('div');
+      el.id = 'check';
+      el.style.cssText = 'width:220px;height:220px';
+      document.body.appendChild(el);
+      window.DeskDecor.mount(el, 'template-check');
+    }, code);
+    await p.waitForTimeout(300);
+    const painted = await paints(p, '#check');
+    await p.close();
+    assert.deepEqual(errors, []);
+    assert.ok(painted, 'template draws something');
+  });
+});
+
+describe('decorations', () => {
+  for (const id of ids) {
+    test(`${id}: runs in its window, paints, and keeps a usable frame rate`, async () => {
+      const { size } = loadProject().getDecoration(id);
+      const { p, errors } = await open(page('decoration.html', `?id=${id}`), size);
+      const frames = await fps(p);
+      const painted = await paints(p, '#stage');
+      await p.mouse.click(size.width / 2, size.height / 2); // interaction must not throw
+      await p.waitForTimeout(300);
+      await p.close();
+      assert.deepEqual(errors, []);
+      assert.ok(painted, `${id} draws something`);
+      assert.ok(frames >= MIN_FPS, `${id}: ${frames} fps`);
+    });
+  }
+});
+
+describe('gallery', () => {
+  test('shows every decoration and switches language', async () => {
+    const { p, errors } = await open(page('gallery.html'));
+    const cards = await p.locator('.item').count();
+    await p.click('[data-lang="tr"]');
+    const lang = await p.evaluate(() => document.documentElement.lang);
+    await p.click('[data-lang="en"]');
+    await p.close();
+    assert.equal(cards, ids.length);
+    assert.equal(lang, 'tr');
+    assert.deepEqual(errors, []);
+  });
+});

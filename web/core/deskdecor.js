@@ -6,14 +6,14 @@
  * mounts a decoration into an element and animates it.
  */
 (function (root) {
-  "use strict";
+  'use strict';
 
   const DD = (root.DeskDecor = root.DeskDecor || {});
 
   DD.meta = {
-    name: "DeskDecor",
-    version: "0.1.0",
-    url: "https://github.com/avciaysegul/deskdecor",
+    name: 'DeskDecor',
+    version: '0.1.0',
+    url: 'https://github.com/avciaysegul/deskdecor',
   };
 
   DD.i18n = DD.i18n || {};
@@ -26,17 +26,15 @@
 
   DD.registerDecoration = function registerDecoration(def) {
     const id = def && def.id;
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id || ""))
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id || ''))
       throw new Error(`[DeskDecor] Invalid decoration id: ${id}`);
     if (!def.name || !def.name.tr || !def.name.en)
       throw new Error(`[DeskDecor] "${id}" needs name.tr and name.en`);
     if (!def.size || !(def.size.width > 0) || !(def.size.height > 0)) {
       throw new Error(`[DeskDecor] "${id}" needs size.width and size.height`);
     }
-    if (typeof def.draw !== "function")
-      throw new Error(`[DeskDecor] "${id}" needs a draw(env) function`);
-    if (DD.decorations.some((d) => d.id === id))
-      throw new Error(`[DeskDecor] "${id}" is registered twice`);
+    if (typeof def.draw !== 'function') throw new Error(`[DeskDecor] "${id}" needs a draw(env) function`);
+    if (DD.decorations.some((d) => d.id === id)) throw new Error(`[DeskDecor] "${id}" is registered twice`);
     DD.decorations.push(def);
   };
 
@@ -68,14 +66,14 @@
     glow(c, x, y, r, rgba) {
       const g = c.createRadialGradient(x, y, 0, x, y, r);
       g.addColorStop(0, rgba);
-      g.addColorStop(1, "rgba(0,0,0,0)");
+      g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g;
       c.fillRect(x - r, y - r, r * 2, r * 2);
     },
 
     /** An offscreen canvas for sprites. */
     canvas(w, h) {
-      const c = document.createElement("canvas");
+      const c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(w));
       c.height = Math.max(1, Math.round(h));
       return c;
@@ -86,7 +84,7 @@
    * Language
    * ------------------------------------------------------------------ */
 
-  const LANG_KEY = "deskdecor.lang";
+  const LANG_KEY = 'deskdecor.lang';
 
   DD.lang = function lang() {
     let saved = null;
@@ -96,14 +94,10 @@
       /* storage unavailable */
     }
     if (saved && DD.i18n[saved]) return saved;
-    const nav = (
-      typeof navigator !== "undefined" && navigator.language
-        ? navigator.language
-        : "en"
-    )
+    const nav = (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en')
       .slice(0, 2)
       .toLowerCase();
-    return DD.i18n[nav] ? nav : "en";
+    return DD.i18n[nav] ? nav : 'en';
   };
 
   DD.setLang = function setLang(lang) {
@@ -120,10 +114,10 @@
   };
 
   /** Picks the current language from a { tr, en } object. */
-  DD.text = (obj) => (obj ? (obj[DD.lang()] ?? obj.en) : "");
+  DD.text = (obj) => (obj ? (obj[DD.lang()] ?? obj.en) : '');
 
   // Node tools only need the registry above.
-  if (typeof document === "undefined") return;
+  if (typeof document === 'undefined') return;
 
   /* ------------------------------------------------------------------
    * Loading decorations
@@ -136,19 +130,16 @@
   DD.loadDecorations = function loadDecorations(ids = DD.decorationList || []) {
     const base = document
       .querySelector('script[src$="core/deskdecor.js"]')
-      .src.replace(/core\/deskdecor\.js.*$/, "");
+      .src.replace(/core\/deskdecor\.js.*$/, '');
     return Promise.all(
       ids.map(
         (id) =>
           new Promise((resolve, reject) => {
             if (DD.getDecoration(id)) return resolve();
-            const s = document.createElement("script");
+            const s = document.createElement('script');
             s.src = `${base}decorations/${id}/decoration.js`;
             s.onload = () => resolve();
-            s.onerror = () =>
-              reject(
-                new Error(`[DeskDecor] Could not load decoration "${id}"`),
-              );
+            s.onerror = () => reject(new Error(`[DeskDecor] Could not load decoration "${id}"`));
             document.head.appendChild(s);
           }),
       ),
@@ -161,8 +152,7 @@
 
   const mounts = new Set();
   const reducedMotion =
-    typeof matchMedia === "function" &&
-    matchMedia("(prefers-reduced-motion: reduce)").matches;
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /**
    * Mounts decoration `id` into `el` and animates it. Several decorations can
@@ -177,19 +167,17 @@
     const def = DD.getDecoration(id);
     if (!def) throw new Error(`[DeskDecor] Unknown decoration "${id}"`);
 
-    const base = document.createElement("canvas");
-    const live = document.createElement("canvas");
-    if (getComputedStyle(el).position === "static")
-      el.style.position = "relative";
+    const base = document.createElement('canvas');
+    const live = document.createElement('canvas');
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     for (const c of [base, live]) {
-      c.className = "dd-layer";
-      c.style.cssText =
-        "position:absolute;inset:0;width:100%;height:100%;display:block";
-      c.setAttribute("aria-hidden", "true");
+      c.className = 'dd-layer';
+      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
+      c.setAttribute('aria-hidden', 'true');
       el.appendChild(c);
     }
-    el.setAttribute("role", "img");
-    el.setAttribute("aria-label", DD.text(def.name));
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', DD.text(def.name));
 
     const env = {
       id,
@@ -202,7 +190,7 @@
       state: {},
       reducedMotion,
       performance: !!options.performance,
-      ctx: { base: base.getContext("2d"), live: live.getContext("2d") },
+      ctx: { base: base.getContext('2d'), live: live.getContext('2d') },
       util: DD.util,
       lang: DD.lang,
       text: DD.text,
@@ -235,9 +223,7 @@
     ro.observe(el);
 
     // Off-screen gallery cards stop animating.
-    const io = new IntersectionObserver(
-      ([entry]) => (instance.visible = entry.isIntersecting),
-    );
+    const io = new IntersectionObserver(([entry]) => (instance.visible = entry.isIntersecting));
     io.observe(el);
 
     instance.pointer = (e) => {
@@ -294,4 +280,4 @@
     last = performance.now();
     requestAnimationFrame(frame);
   }
-})(typeof window !== "undefined" ? window : globalThis);
+})(typeof window !== 'undefined' ? window : globalThis);

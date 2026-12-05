@@ -4,11 +4,11 @@
  * `npm run new-decoration` adds new ids here.
  */
 (function (root) {
-  "use strict";
+  'use strict';
 
   const DD = (root.DeskDecor = root.DeskDecor || {});
 
   DD.decorationList = [
     // decorations:end
   ];
-})(typeof window !== "undefined" ? window : globalThis);
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -3,10 +3,10 @@
  * so the gallery and decorations can be developed by opening the HTML files.
  */
 (function (root) {
-  "use strict";
+  'use strict';
 
   const DD = (root.DeskDecor = root.DeskDecor || {});
-  if (typeof document === "undefined") return;
+  if (typeof document === 'undefined') return;
 
   const tauri = () => root.__TAURI__;
   const win = () => tauri().window.getCurrentWindow();
@@ -18,15 +18,13 @@
     },
 
     invoke(cmd, args) {
-      return DD.app.available
-        ? tauri().core.invoke(cmd, args)
-        : Promise.resolve(null);
+      return DD.app.available ? tauri().core.invoke(cmd, args) : Promise.resolve(null);
     },
 
     /** Opens a new desktop window with the decoration at its design size. */
     addToDesktop(id) {
       const d = DD.getDecoration(id);
-      return DD.app.invoke("add_decoration", {
+      return DD.app.invoke('add_decoration', {
         kind: id,
         width: d.size.width,
         height: d.size.height,
@@ -34,35 +32,27 @@
     },
 
     /** Decorations currently on the desktop: [{ label, kind, x, y, width, height }]. */
-    listOnDesktop: () =>
-      DD.app.invoke("list_decorations").then((list) => list || []),
+    listOnDesktop: () => DD.app.invoke('list_decorations').then((list) => list || []),
 
-    remove: (label) => DD.app.invoke("remove_decoration", { label }),
-    removeAll: () => DD.app.invoke("remove_all_decorations"),
-    openGallery: () => DD.app.invoke("open_gallery"),
+    remove: (label) => DD.app.invoke('remove_decoration', { label }),
+    removeAll: () => DD.app.invoke('remove_all_decorations'),
+    openGallery: () => DD.app.invoke('open_gallery'),
 
     /** Label of this window (each desktop decoration is its own window). */
     get label() {
       return DD.app.available ? win().label : null;
     },
 
-    startDragging: () =>
-      DD.app.available ? win().startDragging() : Promise.resolve(),
-    startResizing: () =>
-      DD.app.available
-        ? win().startResizeDragging("SouthEast")
-        : Promise.resolve(),
+    startDragging: () => (DD.app.available ? win().startDragging() : Promise.resolve()),
+    startResizing: () => (DD.app.available ? win().startResizeDragging('SouthEast') : Promise.resolve()),
     setSize(width, height) {
       if (!DD.app.available) return Promise.resolve();
-      return win().setSize(
-        new (tauri().dpi.LogicalSize)(Math.round(width), Math.round(height)),
-      );
+      return win().setSize(new (tauri().dpi.LogicalSize)(Math.round(width), Math.round(height)));
     },
 
     /** Runs `fn` whenever the set of desktop decorations changes. */
     onChange(fn) {
-      if (DD.app.available)
-        tauri().event.listen("decorations-changed", () => fn());
+      if (DD.app.available) tauri().event.listen('decorations-changed', () => fn());
     },
   };
-})(typeof window !== "undefined" ? window : globalThis);
+})(typeof window !== 'undefined' ? window : globalThis);

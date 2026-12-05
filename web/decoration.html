@@ -9,26 +9,10 @@
   <body>
     <!-- One decoration per window. In the app this window is transparent and sits on the desktop. -->
     <div id="stage" class="stage"></div>
-    <button
-      id="grip"
-      class="grip"
-      type="button"
-      tabindex="-1"
-      aria-hidden="true"
-    ></button>
+    <button id="grip" class="grip" type="button" tabindex="-1" aria-hidden="true"></button>
     <div id="menu" class="menu" role="menu" hidden>
-      <button
-        type="button"
-        role="menuitem"
-        data-action="gallery"
-        data-i18n="openGallery"
-      ></button>
-      <button
-        type="button"
-        role="menuitem"
-        data-action="remove"
-        data-i18n="removeFromDesktop"
-      ></button>
+      <button type="button" role="menuitem" data-action="gallery" data-i18n="openGallery"></button>
+      <button type="button" role="menuitem" data-action="remove" data-i18n="removeFromDesktop"></button>
     </div>
 
     <script src="core/deskdecor.js"></script>

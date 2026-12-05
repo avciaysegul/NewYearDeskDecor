@@ -8,16 +8,11 @@ body {
   overflow: hidden;
   background: transparent;
   user-select: none;
-  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
 }
 
-body:not(.in-app) {
-  background: radial-gradient(
-    120% 90% at 50% 20%,
-    #26354a 0%,
-    #121a27 60%,
-    #0b1019 100%
-  );
+body:not(.in-app):not(.transparent) {
+  background: radial-gradient(120% 90% at 50% 20%, #26354a 0%, #121a27 60%, #0b1019 100%);
 }
 
 .stage {

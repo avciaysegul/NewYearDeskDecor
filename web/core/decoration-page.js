@@ -4,20 +4,21 @@
  * Mouse: drag to move · click to interact · corner grip to resize · right-click for the menu.
  */
 (function () {
-  "use strict";
+  'use strict';
 
   const DD = window.DeskDecor;
-  const id = new URLSearchParams(location.search).get("id");
-  const stage = document.getElementById("stage");
-  const grip = document.getElementById("grip");
-  const menu = document.getElementById("menu");
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const stage = document.getElementById('stage');
+  const grip = document.getElementById('grip');
+  const menu = document.getElementById('menu');
 
   document.documentElement.lang = DD.lang();
-  document.body.classList.toggle("in-app", DD.app.available);
-  document
-    .querySelectorAll("[data-i18n]")
-    .forEach((el) => (el.textContent = DD.t(el.dataset.i18n)));
-  grip.title = DD.t("resize");
+  document.body.classList.toggle('in-app', DD.app.available);
+  // ?transparent=1 → no preview backdrop (used for README screenshots)
+  document.body.classList.toggle('transparent', params.has('transparent'));
+  document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = DD.t(el.dataset.i18n)));
+  grip.title = DD.t('resize');
 
   DD.loadDecorations([id])
     .then(() => start(DD.getDecoration(id)))
@@ -30,31 +31,31 @@
 
     // Drag to move, click to interact.
     let down = null;
-    stage.addEventListener("pointerdown", (e) => {
+    stage.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       hideMenu();
       down = { x: e.clientX, y: e.clientY, dragging: false };
     });
-    stage.addEventListener("pointermove", (e) => {
+    stage.addEventListener('pointermove', (e) => {
       if (!down || down.dragging) return;
       if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) {
         down.dragging = true;
         DD.app.startDragging();
       }
     });
-    stage.addEventListener("pointerup", (e) => {
+    stage.addEventListener('pointerup', (e) => {
       if (down && !down.dragging) instance.pointer(e);
       down = null;
     });
 
     // Resize from the corner, keeping the decoration's proportions.
-    grip.addEventListener("pointerdown", (e) => {
+    grip.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       DD.app.startResizing();
     });
     const ratio = def.size.height / def.size.width;
     let resizeTimer = 0;
-    window.addEventListener("resize", () => {
+    window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         const w = window.innerWidth;
@@ -68,7 +69,7 @@
   function hideMenu() {
     menu.hidden = true;
   }
-  window.addEventListener("contextmenu", (e) => {
+  window.addEventListener('contextmenu', (e) => {
     e.preventDefault();
     if (!DD.app.available) return;
     menu.hidden = false;
@@ -76,16 +77,16 @@
     const y = Math.min(e.clientY, window.innerHeight - menu.offsetHeight - 4);
     menu.style.left = `${Math.max(4, x)}px`;
     menu.style.top = `${Math.max(4, y)}px`;
-    menu.querySelector("button").focus();
+    menu.querySelector('button').focus();
   });
-  menu.addEventListener("click", (e) => {
-    const action = e.target.closest("[data-action]")?.dataset.action;
+  menu.addEventListener('click', (e) => {
+    const action = e.target.closest('[data-action]')?.dataset.action;
     hideMenu();
-    if (action === "remove") DD.app.remove(DD.app.label);
-    if (action === "gallery") DD.app.openGallery();
+    if (action === 'remove') DD.app.remove(DD.app.label);
+    if (action === 'gallery') DD.app.openGallery();
   });
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") hideMenu();
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideMenu();
   });
-  window.addEventListener("blur", hideMenu);
+  window.addEventListener('blur', hideMenu);
 })();

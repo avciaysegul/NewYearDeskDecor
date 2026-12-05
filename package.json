@@ -1,23 +1,24 @@
 {
-  "name": "ayaz-wallpaper",
-  "version": "1.0.0",
+  "name": "deskdecor",
+  "version": "0.1.0",
   "private": true,
-  "description": "A collection of cozy winter live wallpapers with snowfall, a New Year countdown and midnight fireworks.",
+  "description": "Animated holiday decorations for your desktop.",
   "license": "MIT",
   "author": "Ayşegül Avcı",
-  "repository": "github:avciaysegul/ayaz-wallpaper",
+  "repository": "github:avciaysegul/deskdecor",
   "type": "module",
   "scripts": {
-    "new-scene": "node tools/new-scene.mjs",
-    "build:manifests": "node tools/build-manifests.mjs",
-    "check:manifests": "node tools/build-manifests.mjs --check",
+    "start": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri",
+    "new-decoration": "node tools/new-decoration.mjs",
     "screenshots": "node tools/screenshots.mjs",
-    "package": "node tools/package.mjs",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "test": "node --test tests/smoke.spec.mjs"
+    "test": "node --test tests/decorations.spec.mjs"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
     "eslint": "10.1.0",
     "playwright": "1.63.0",
     "prettier": "3.8.1"
