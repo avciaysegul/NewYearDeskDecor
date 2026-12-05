@@ -1,0 +1,28 @@
+{
+  "name": "ayaz-wallpaper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A collection of cozy winter live wallpapers with snowfall, a New Year countdown and midnight fireworks.",
+  "license": "MIT",
+  "author": "Ayşegül Avcı",
+  "repository": "github:avciaysegul/ayaz-wallpaper",
+  "type": "module",
+  "scripts": {
+    "new-scene": "node tools/new-scene.mjs",
+    "build:manifests": "node tools/build-manifests.mjs",
+    "check:manifests": "node tools/build-manifests.mjs --check",
+    "screenshots": "node tools/screenshots.mjs",
+    "package": "node tools/package.mjs",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "node --test tests/smoke.spec.mjs"
+  },
+  "devDependencies": {
+    "eslint": "10.1.0",
+    "playwright": "1.63.0",
+    "prettier": "3.8.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

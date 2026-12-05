@@ -1,0 +1,156 @@
+{
+  "title": "Ayaz",
+  "description": "A collection of cozy winter live wallpapers with snowfall, a New Year countdown and midnight fireworks. https://github.com/avciaysegul/ayaz-wallpaper",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "tags": [
+    "Nature",
+    "Relaxing"
+  ],
+  "contentrating": "Everyone",
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "scene": {
+        "order": 0,
+        "text": "Sahne / Scene",
+        "type": "combo",
+        "value": "yayla",
+        "options": [
+          {
+            "label": "Yayla / Highland",
+            "value": "yayla"
+          }
+        ]
+      },
+      "lang": {
+        "order": 1,
+        "text": "Dil / Language",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "label": "Sistem / System",
+            "value": "auto"
+          },
+          {
+            "label": "Türkçe",
+            "value": "tr"
+          },
+          {
+            "label": "English",
+            "value": "en"
+          }
+        ]
+      },
+      "snow": {
+        "order": 2,
+        "text": "Kar yoğunluğu / Snow amount",
+        "type": "slider",
+        "value": 55,
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "wind": {
+        "order": 3,
+        "text": "Rüzgâr / Wind",
+        "type": "slider",
+        "value": 10,
+        "min": -50,
+        "max": 50,
+        "step": 1
+      },
+      "position": {
+        "order": 4,
+        "text": "Konum / Position",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "label": "Otomatik / Auto",
+            "value": "auto"
+          },
+          {
+            "label": "Orta / Center",
+            "value": "center"
+          },
+          {
+            "label": "Üst / Top",
+            "value": "top"
+          },
+          {
+            "label": "Sağ alt / Bottom right",
+            "value": "bottom-right"
+          }
+        ]
+      },
+      "scale": {
+        "order": 5,
+        "text": "Yazı boyutu / Text size",
+        "type": "slider",
+        "value": 100,
+        "min": 60,
+        "max": 150,
+        "step": 5
+      },
+      "showcountdown": {
+        "order": 6,
+        "text": "Geri sayım / Countdown",
+        "type": "bool",
+        "value": true
+      },
+      "showseconds": {
+        "order": 7,
+        "text": "Saniyeleri göster / Show seconds",
+        "type": "bool",
+        "value": true
+      },
+      "showclock": {
+        "order": 8,
+        "text": "Saat ve tarih / Time & date",
+        "type": "bool",
+        "value": true
+      },
+      "fireworks": {
+        "order": 9,
+        "text": "Havai fişekler / Fireworks",
+        "type": "bool",
+        "value": true
+      },
+      "interactive": {
+        "order": 10,
+        "text": "Fare etkileşimi / Mouse interaction",
+        "type": "bool",
+        "value": true
+      },
+      "performance": {
+        "order": 11,
+        "text": "Performans modu / Performance mode",
+        "type": "bool",
+        "value": false
+      },
+      "yayla_palette": {
+        "order": 12,
+        "text": "Gökyüzü / Sky",
+        "type": "combo",
+        "value": "aurora",
+        "options": [
+          {
+            "label": "Kuzey ışıkları / Aurora",
+            "value": "aurora"
+          },
+          {
+            "label": "Mehtap / Moonlight",
+            "value": "midnight"
+          },
+          {
+            "label": "Alacakaranlık / Dusk",
+            "value": "dusk"
+          }
+        ]
+      }
+    }
+  }
+}

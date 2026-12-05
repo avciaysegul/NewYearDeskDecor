@@ -1,0 +1,13 @@
+# Normalise line endings: LF in the repository, whatever the OS.
+* text=auto eol=lf
+
+# Binary files
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.zip  binary
+
+# Generated files: collapse them in GitHub diffs
+hosts/*.json linguist-generated=true

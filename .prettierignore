@@ -1,0 +1,7 @@
+dist/
+hosts/
+node_modules/
+test-results/
+package-lock.json
+*.jpg
+*.png
