@@ -24,6 +24,8 @@
     /**
      * Opens a new desktop window with the decoration at its design size.
      * `at` = { x, y } in screen coordinates (top-left of the window); centred on the screen if omitted.
+     * A decoration with `placement: 'top'` spans the top edge of the screen that contains `at`
+     * (the main screen if omitted), as wide as that screen.
      */
     addToDesktop(id, at) {
       const d = DD.getDecoration(id);
@@ -33,6 +35,7 @@
         height: d.size.height,
         x: at ? Math.round(at.x) : null,
         y: at ? Math.round(at.y) : null,
+        placement: d.placement || null,
       });
     },
 

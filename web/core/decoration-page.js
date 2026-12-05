@@ -2,6 +2,7 @@
  * A single decoration window: decoration.html?id=<decoration id>
  *
  * Mouse: drag to move · click to interact · corner grip to resize · right-click for the menu.
+ * A top-edge decoration (placement: 'top') stays where the app put it: no dragging, no resizing.
  */
 (function () {
   'use strict';
@@ -28,6 +29,8 @@
     if (!def) throw new Error(`[DeskDecor] Unknown decoration "${id}"`);
     document.title = `${DD.text(def.name)} · DeskDecor`;
     const instance = DD.mount(stage, id);
+    const fixed = def.placement === 'top';
+    grip.hidden = fixed;
 
     // Drag to move, click to interact.
     let down = null;
@@ -38,7 +41,7 @@
     });
     stage.addEventListener('pointermove', (e) => {
       if (!down || down.dragging) return;
-      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) {
+      if (!fixed && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) {
         down.dragging = true;
         DD.app.startDragging();
       }
@@ -56,6 +59,7 @@
     const ratio = def.size.height / def.size.width;
     let resizeTimer = 0;
     window.addEventListener('resize', () => {
+      if (fixed) return;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         const w = window.innerWidth;

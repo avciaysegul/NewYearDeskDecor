@@ -60,6 +60,7 @@ DeskDecor.registerDecoration({
   name: { tr: 'Yılbaşı Ağacı', en: 'Christmas Tree' },
   description: { tr: '…', en: '…' },
   size: { width: 260, height: 380 }, // design size in CSS px = size of a new desktop window
+  placement: 'top', // optional: spans the top edge of the screen, full width; not moved or resized
 
   setup(env) {}, // once per instance: initialise env.state
   resize(env) {}, // start + every size change: draw static parts on env.ctx.base

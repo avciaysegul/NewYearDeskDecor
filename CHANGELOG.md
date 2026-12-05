@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Desktop app (Tauri): each decoration is a transparent window on the desktop, behind other windows. Drag to move, resize from the corner, right-click to remove.
 - System tray with the gallery and Quit; the layout is saved and restored on the next start.
 - Gallery with live previews of every decoration, in Turkish and English.
+- Decorations with `placement: 'top'` span the top edge of the screen they are dropped on, as wide as the screen.
 - Decoration runtime, template and `new-decoration` tool; tests, screenshots, CI and release workflow that builds the Windows installer.
 
 ### Changed

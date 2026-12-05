@@ -25,6 +25,8 @@ use tauri::{
 /// Window labels of desktop decorations start with this prefix.
 const DECORATION_PREFIX: &str = "decoration-";
 const GALLERY: &str = "gallery";
+/// Placement of decorations that span the top edge of a screen (a garland).
+const TOP: &str = "top";
 
 /// One decoration on the desktop. Sizes and positions are logical pixels.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -35,6 +37,9 @@ struct Decoration {
     y: f64,
     width: f64,
     height: f64,
+    /// `Some("top")`: spans the top edge of its screen, as wide as the screen; not moved or resized.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    placement: Option<String>,
 }
 
 #[derive(Default, Serialize, Deserialize)]
@@ -100,6 +105,29 @@ fn is_valid_kind(kind: &str) -> bool {
     !kind.is_empty() && kind.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
+/// Top edge of the screen that contains `at` (logical px), or of the main
+/// screen: `(x, y, width)` in logical px.
+fn screen_top_edge(app: &AppHandle, at: Option<(f64, f64)>) -> Option<(f64, f64, f64)> {
+    let logical = |m: &tauri::window::Monitor| {
+        let scale = m.scale_factor();
+        let p = m.position().to_logical::<f64>(scale);
+        let s = m.size().to_logical::<f64>(scale);
+        (p.x, p.y, s.width, s.height)
+    };
+    let monitors = app.available_monitors().unwrap_or_default();
+    let hit = at.and_then(|(x, y)| {
+        monitors
+            .iter()
+            .map(logical)
+            .find(|&(mx, my, w, h)| x >= mx && x < mx + w && y >= my && y < my + h)
+    });
+    let (x, y, width, _) = match hit {
+        Some(screen) => screen,
+        None => logical(&app.primary_monitor().ok()??),
+    };
+    Some((x, y, width))
+}
+
 fn open_decoration_window(app: &AppHandle, d: &Decoration) -> tauri::Result<()> {
     let url = WebviewUrl::App(format!("decoration.html?id={}", d.kind).into());
     WebviewWindowBuilder::new(app, &d.label, url)
@@ -110,7 +138,7 @@ fn open_decoration_window(app: &AppHandle, d: &Decoration) -> tauri::Result<()> 
         .transparent(true)
         .decorations(false)
         .shadow(false)
-        .resizable(true)
+        .resizable(d.placement.is_none())
         .skip_taskbar(true)
         .always_on_bottom(true)
         .focused(false)
@@ -146,18 +174,21 @@ fn add_decoration(
     height: f64,
     x: Option<f64>,
     y: Option<f64>,
+    placement: Option<String>,
 ) -> Result<Decoration, String> {
     if !is_valid_kind(&kind) {
         return Err(format!("invalid decoration id: {kind}"));
     }
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
     let label = format!("{DECORATION_PREFIX}{stamp}");
-    let width = width.clamp(48.0, 2000.0);
+    let placement = placement.filter(|p| p == TOP);
+    let mut width = width.clamp(48.0, 8000.0);
     let height = height.clamp(48.0, 2000.0);
+    let dropped_at = x.zip(y);
 
     // Where it was dropped; otherwise near the centre of the main screen,
     // nudged so new decorations don't stack exactly.
-    let (x, y) = match (x, y) {
+    let (mut x, mut y) = match (x, y) {
         (Some(x), Some(y)) => (x, y),
         _ => {
             let count = state.layout.lock().unwrap().decorations.len() as f64;
@@ -176,7 +207,14 @@ fn add_decoration(
         }
     };
 
-    let decoration = Decoration { label, kind, x, y, width, height };
+    // A top-edge decoration goes to the top of the screen it was dropped on, full width.
+    if placement.is_some() {
+        if let Some((edge_x, edge_y, edge_width)) = screen_top_edge(&app, dropped_at) {
+            (x, y, width) = (edge_x, edge_y, edge_width);
+        }
+    }
+
+    let decoration = Decoration { label, kind, x, y, width, height, placement };
     open_decoration_window(&app, &decoration).map_err(|e| e.to_string())?;
     state.layout.lock().unwrap().decorations.push(decoration.clone());
     save_layout(&app);
@@ -266,7 +304,13 @@ fn main() {
         })
         .setup(|app| {
             let handle = app.handle().clone();
-            let layout = load_layout(&handle);
+            let mut layout = load_layout(&handle);
+            // Top-edge decorations follow their screen, in case its resolution changed.
+            for d in layout.decorations.iter_mut().filter(|d| d.placement.is_some()) {
+                if let Some((x, y, width)) = screen_top_edge(&handle, Some((d.x + 1.0, d.y + 1.0))) {
+                    (d.x, d.y, d.width) = (x, y, width);
+                }
+            }
             let restore = layout.decorations.clone();
             app.manage(AppState { layout: Mutex::new(layout) });
 

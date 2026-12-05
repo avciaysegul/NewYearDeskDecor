@@ -95,10 +95,13 @@
         if (e.type === 'pointercancel' || !isOutside(e)) return;
         if (DD.app.available) {
           // The decoration stands on the drop point: centred horizontally, its base at the cursor.
+          // A top-edge decoration goes to the top of the screen it was dropped on.
           const { width, height } = def.size;
-          DD.app
-            .addToDesktop(def.id, { x: e.screenX - width / 2, y: e.screenY - height * 0.92 })
-            .then(refreshStatus);
+          const at =
+            def.placement === 'top'
+              ? { x: e.screenX, y: e.screenY }
+              : { x: e.screenX - width / 2, y: e.screenY - height * 0.92 };
+          DD.app.addToDesktop(def.id, at).then(refreshStatus);
         } else {
           window.open(`decoration.html?id=${encodeURIComponent(def.id)}`, '_blank');
         }
