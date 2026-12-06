@@ -382,23 +382,42 @@
     c.fill();
   }
 
+  /**
+   * Sets `font` at `size`, made smaller if need be so that `text` fits in
+   * `maxWidth` — handwriting fonts differ a lot in width from one computer
+   * to the next, and the words must stay inside the letter.
+   */
+  function fitFont(c, font, size, text, maxWidth) {
+    c.font = font(size);
+    const width = c.measureText(text).width;
+    if (width > maxWidth) c.font = font(Math.floor(size * (maxWidth / width) * 10) / 10);
+    return c.measureText(text).width;
+  }
+
+  // the space inside the letter's border, kept clear of the doodle in the top corner
+  const INNER = { l: 10, r: LETTER.w - 10, doodle: LETTER.w - 30 };
+
   /** The two lines of the message, each on its own sprite so they can be written in turn. */
   function lineYear(c) {
+    const cx = (INNER.l + INNER.doodle) / 2;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = `700 24px ${SCRIPT}`;
+    fitFont(c, (px) => `700 ${px}px ${SCRIPT}`, 24, '2027', INNER.doodle - INNER.l - 4);
     c.fillStyle = '#c8102e';
-    c.fillText('2027', LETTER.w / 2, 20);
+    c.fillText('2027', cx, 20);
   }
 
   function lineWish(c) {
-    c.textAlign = 'center';
+    const text = 'senin yılın olsun';
+    const heart = 10; // room for the little heart after the words
+    const width = fitFont(c, (px) => `italic 600 ${px}px ${SCRIPT}`, 12, text, INNER.r - INNER.l - heart);
+    const left = (LETTER.w - width - heart) / 2;
+    c.textAlign = 'left';
     c.textBaseline = 'middle';
-    c.font = `italic 600 12px ${SCRIPT}`;
     c.fillStyle = '#4a2410';
-    c.fillText('senin yılın olsun', LETTER.w / 2 - 6, 14);
+    c.fillText(text, left, 14);
     c.fillStyle = '#c8102e';
-    heartPath(c, LETTER.w / 2 + 44, 13, 3.6);
+    heartPath(c, left + width + heart / 2 + 1, 13, 3.4);
     c.fill();
   }
 
