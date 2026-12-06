@@ -30,6 +30,7 @@
     'striped-party-hat',
     'crystal-snowflake',
     'santa-claus',
+    'cookie-jar',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
