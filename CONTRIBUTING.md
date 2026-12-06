@@ -1,11 +1,11 @@
-# Contributing to DeskDecor
+# Contributing to NewYearDeskDecor
 
-Thank you for wanting to make DeskDecor better! Decorations, translations, bug reports and code are all welcome.
+Thank you for wanting to make NewYearDeskDecor better! Decorations, translations, bug reports and code are all welcome.
 
 ## Ways to help
 
-- **Report a bug** — open a [bug report](https://github.com/avciaysegul/deskdecor/issues/new?template=bug_report.yml) with your Windows version and a screenshot.
-- **Suggest a decoration** — open a [decoration request](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml). It becomes the decoration brief.
+- **Report a bug** — open a [bug report](https://github.com/avciaysegul/NewYearDeskDecor/issues/new?template=bug_report.yml) with your Windows version and a screenshot.
+- **Suggest a decoration** — open a [decoration request](https://github.com/avciaysegul/NewYearDeskDecor/issues/new?template=decoration_request.yml). It becomes the decoration brief.
 - **Translate** — add a language in `web/i18n/` (copy `en.js`).
 - **Build a decoration or fix something** — read on.
 
@@ -20,8 +20,8 @@ Thank you for wanting to make DeskDecor better! Decorations, translations, bug r
 You need [Node.js](https://nodejs.org/) 22+ and Git. [Rust](https://rustup.rs) is only needed to run or build the desktop app.
 
 ```bash
-git clone https://github.com/avciaysegul/deskdecor.git
-cd deskdecor
+git clone https://github.com/avciaysegul/NewYearDeskDecor.git
+cd NewYearDeskDecor
 npm install
 npx playwright install chromium
 ```

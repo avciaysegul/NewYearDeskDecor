@@ -28,7 +28,7 @@
 
   function start(def) {
     if (!def) throw new Error(`[DeskDecor] Unknown decoration "${id}"`);
-    document.title = `${DD.text(def.name)} · DeskDecor`;
+    document.title = `${DD.text(def.name)} · NewYearDeskDecor`;
     const instance = DD.mount(stage, id);
     const fixed = def.placement === 'top' || def.placement === 'bottom';
     grip.hidden = fixed;

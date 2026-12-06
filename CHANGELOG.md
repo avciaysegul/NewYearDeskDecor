@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to DeskDecor are documented here.
+All notable changes to NewYearDeskDecor are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
@@ -19,4 +19,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
-- The project started as _Ayaz_, a full-screen live wallpaper for Lively Wallpaper and Wallpaper Engine. It is now **DeskDecor**: individual decorations that live on your own desktop. The wallpaper engine was removed.
+- The project started as _Ayaz_, a full-screen live wallpaper for Lively Wallpaper and Wallpaper Engine. It is now **NewYearDeskDecor**: individual decorations that live on your own desktop. The wallpaper engine was removed.

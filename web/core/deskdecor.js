@@ -11,9 +11,9 @@
   const DD = (root.DeskDecor = root.DeskDecor || {});
 
   DD.meta = {
-    name: 'DeskDecor',
+    name: 'NewYearDeskDecor',
     version: '0.1.0',
-    url: 'https://github.com/avciaysegul/deskdecor',
+    url: 'https://github.com/avciaysegul/NewYearDeskDecor',
   };
 
   DD.i18n = DD.i18n || {};

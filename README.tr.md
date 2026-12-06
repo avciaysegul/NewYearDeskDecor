@@ -2,20 +2,20 @@
 
 <img src="src-tauri/icons/128x128@2x.png" width="88" height="88" alt="" />
 
-# DeskDecor
+# NewYearDeskDecor
 
-**Windows masaüstün için canlı yılbaşı süsleri.**
+**Windows masaüstün için canlı yılbaşı ve Noel süsleri.**
 
-Galeriden bir süs seç, masaüstüne koy. Orada kalır: pencerelerinin arkasında, duvar kâğıdının önünde. Bilgisayarı yeniden başlatsan da geri gelir.
+Işıkları yavaşça yanıp sönen bir çam ağacı, gece yarısı çalan bir şömine saati, görev çubuğunun üstüne yığılmış kar, içinde yeni yıl dileği saklayan bir kokina... Galeriden bir süs seç, masaüstüne koy. Orada kalır: pencerelerinin arkasında, duvar kâğıdının önünde. Bilgisayarı yeniden başlatsan da geri gelir.
 
-[![CI](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml)
+[![CI](https://github.com/avciaysegul/NewYearDeskDecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/NewYearDeskDecor/actions/workflows/ci.yml)
 [![MIT Lisansı](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
 
 [English](README.md) · [Süsler](#süsler) · [İndir](#indir) · [Kullanım](#kullanım) · [Nasıl çalışır](#nasıl-çalışır) · [Geliştirme](#geliştirme)
 
 </div>
 
-![Masaüstünde üç DeskDecor süsü](docs/showcase-tr.jpg)
+![Masaüstünde üç NewYearDeskDecor süsü](docs/showcase-tr.jpg)
 
 ## Süsler
 
@@ -45,23 +45,23 @@ Galeriden bir süs seç, masaüstüne koy. Orada kalır: pencerelerinin arkasın
 |      <img src="docs/decorations/cookie-jar.png" width="140" alt="Kurabiye kavanozu" />       | **Kurabiye kavanozu**<br>Omuzlarına kadar yılbaşı kurabiyeleri ve şekerlerle dolu cam kavanoz: zencefilli kurabiye adamlar, kremalı yıldız, çam ve kar tanesi kurabiyeler, mini baston şekerler ve nane şekerleri. Kapağında sicim ve saten kurdeleyle bağlanmış kırmızı kareli bez var. Hareketsiz durur.                     |
 |    <img src="docs/decorations/taskbar-snow.png" width="140" alt="Görev çubuğunda kar" />     | **Görev çubuğunda kar**<br>Ekranın altında, görev çubuğunun üstüne boydan boya yığılmış yumuşak kar: tümsekler, mavimsi gri çukurlar ve buz parıltıları. Üstüne hafif kar yağar, taneler karın üstüne konup erir.                                                                                                              |
 
-Yenileri yolda. Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
+Yenileri yolda. Aklında bir süs mü var? [Öner](https://github.com/avciaysegul/NewYearDeskDecor/issues/new?template=decoration_request.yml).
 
 ## İndir
 
-DeskDecor ilk sürümünde ve henüz yayınlanmış bir sürüm yok. O zamana kadar en son derlemeyi deneyebilirsin:
+NewYearDeskDecor ilk sürümünde ve henüz yayınlanmış bir sürüm yok. O zamana kadar en son derlemeyi deneyebilirsin:
 
-1. [Son başarılı CI çalışmasını](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) aç, _Artifacts_ altındaki **deskdecor-windows-…** dosyasını indir (GitHub'a giriş yapmış olman gerekir).
-2. Zip'i çıkart. Kurmak için `DeskDecor_…_x64-setup.exe`'yi, kurmadan çalıştırmak için `deskdecor.exe`'yi aç.
+1. [Son başarılı CI çalışmasını](https://github.com/avciaysegul/NewYearDeskDecor/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) aç, _Artifacts_ altındaki **deskdecor-windows-…** dosyasını indir (GitHub'a giriş yapmış olman gerekir).
+2. Zip'i çıkart. Kurmak için `NewYearDeskDecor_…_x64-setup.exe`'yi, kurmadan çalıştırmak için `deskdecor.exe`'yi aç.
 3. Uygulama imzalı olmadığı için Windows _“Bilgisayarınız korundu”_ diyebilir: **Ek bilgi → Yine de çalıştır**'ı seç.
 
-Sürümler yayınlanmaya başlayınca kurulum dosyası [Releases](https://github.com/avciaysegul/deskdecor/releases) sayfasında olacak.
+Sürümler yayınlanmaya başlayınca kurulum dosyası [Releases](https://github.com/avciaysegul/NewYearDeskDecor/releases) sayfasında olacak.
 
-Windows 10 veya 11 gerekir. DeskDecor, Windows'la gelen Edge WebView2'yi kullandığı için indirme boyutu sadece birkaç MB.
+Windows 10 veya 11 gerekir. NewYearDeskDecor, Windows'la gelen Edge WebView2'yi kullandığı için indirme boyutu sadece birkaç MB.
 
 ## Kullanım
 
-<img src="docs/gallery-tr.png" width="560" align="right" alt="DeskDecor galerisi" />
+<img src="docs/gallery-tr.png" width="560" align="right" alt="NewYearDeskDecor galerisi" />
 
 - **Ekle**: galeride süsün altındaki **Masaüstüne koy** butonuna tıkla. Önizlemeye tıklarsan süs oynar. (Tarayıcıda buton bir önizleme açar.)
 - **Taşı**: süsü sürükle.
@@ -69,10 +69,10 @@ Windows 10 veya 11 gerekir. DeskDecor, Windows'la gelen Edge WebView2'yi kulland
 - **Oyna**: tıkla, her süs kendince karşılık verir.
 - **Kaldır**: sağ tık → _Masaüstünden kaldır_.
 - **Tıklama geçirir**: süsün etrafındaki boş yerler tıklamayı alttaki masaüstü simgelerine geçirir.
-- **Galeri**: sistem tepsisindeki DeskDecor simgesine tıkla (saatin yanındaki ^ okunun altında).
+- **Galeri**: sistem tepsisindeki NewYearDeskDecor simgesine tıkla (saatin yanındaki ^ okunun altında).
 - **Kapat**: tepsi simgesine sağ tık → _Çıkış_. Galeriyi kapatmak süsleri masaüstünden kaldırmaz.
 
-DeskDecor bir sonraki açılışta süsleri bıraktığın yere geri koyar. Arayüz Türkçe ve İngilizce.
+NewYearDeskDecor bir sonraki açılışta süsleri bıraktığın yere geri koyar. Arayüz Türkçe ve İngilizce.
 
 <br clear="right" />
 
@@ -81,7 +81,7 @@ DeskDecor bir sonraki açılışta süsleri bıraktığın yere geri koyar. Aray
 - **Süsler kodla çizilir.** Her biri `<canvas>` üzerine çizen tek bir JavaScript dosyası; görsel ya da video yok. Bu yüzden her boyutta keskin kalır, birkaç KB tutar. Hareket etmeyen kısımlar bir kez çizilir, her karede sadece değişenler çizilir.
 - **Her süs kendi penceresinde.** Masaüstü uygulaması [Tauri](https://tauri.app) ile yapıldı: her süs, pencerelerinin arkasında duran, görev çubuğunda görünmeyen küçük, şeffaf, çerçevesiz bir pencere. Birinde sorun çıkarsa diğerleri çalışmaya devam eder.
 - **Süsler birbirine karışmaz.** Her biri kendi klasöründe durur ve sadece kendini kaydedebilir. Bunu bir test kontrol ediyor, yani birini değiştirmek diğerini bozamaz.
-- **Gizlilik.** DeskDecor internete bağlanmaz, hiçbir veri toplamaz. Yerleşim `%APPDATA%\io.github.avciaysegul.deskdecor\layout.json` dosyasına kaydedilir.
+- **Gizlilik.** NewYearDeskDecor internete bağlanmaz, hiçbir veri toplamaz. Yerleşim `%APPDATA%\io.github.avciaysegul.deskdecor\layout.json` dosyasına kaydedilir.
 
 ## Geliştirme
 

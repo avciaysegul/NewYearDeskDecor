@@ -12,7 +12,7 @@
   const win = () => tauri().window.getCurrentWindow();
 
   DD.app = {
-    /** True inside the DeskDecor app, false in a browser. */
+    /** True inside the NewYearDeskDecor app, false in a browser. */
     get available() {
       return !!(tauri() && tauri().core);
     },

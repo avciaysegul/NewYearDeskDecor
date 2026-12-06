@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "DeskDecor",
+  "productName": "NewYearDeskDecor",
   "version": "0.1.0",
   "identifier": "io.github.avciaysegul.deskdecor",
   "build": {
@@ -18,8 +18,8 @@
     "targets": ["nsis"],
     "publisher": "Ayşegül Avcı",
     "category": "Utility",
-    "shortDescription": "Animated holiday decorations for your desktop",
-    "longDescription": "DeskDecor puts small animated decorations on your Windows desktop: pick one in the gallery, drag it where you like, and it stays there behind your windows.",
+    "shortDescription": "Animated New Year decorations for your desktop",
+    "longDescription": "NewYearDeskDecor puts small animated New Year and Christmas decorations on your Windows desktop: pick one in the gallery, drag it where you like, and it stays there behind your windows.",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
     "windows": {
       "nsis": {

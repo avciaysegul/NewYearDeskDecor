@@ -1,6 +1,6 @@
 # DESIGN.md
 
-The design language of **DeskDecor**. Every decoration follows it, so the collection feels like one set of ornaments.
+The design language of **NewYearDeskDecor**. Every decoration follows it, so the collection feels like one set of ornaments.
 
 ## The idea
 

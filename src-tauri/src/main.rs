@@ -1,4 +1,4 @@
-//! DeskDecor desktop app.
+//! NewYearDeskDecor desktop app.
 //!
 //! Each decoration on the desktop is its own small, transparent, borderless
 //! window that stays behind other windows. The app lives in the system tray;
@@ -154,7 +154,7 @@ fn screen_edge(app: &AppHandle, at: Option<(f64, f64)>, placement: &str, height:
 fn open_decoration_window(app: &AppHandle, d: &Decoration) -> tauri::Result<()> {
     let url = WebviewUrl::App(format!("decoration.html?id={}", d.kind).into());
     WebviewWindowBuilder::new(app, &d.label, url)
-        .title("DeskDecor")
+        .title("NewYearDeskDecor")
         .inner_size(d.width, d.height)
         .min_inner_size(48.0, 48.0)
         .position(d.x, d.y)
@@ -177,7 +177,7 @@ fn show_gallery(app: &AppHandle) {
         return;
     }
     let _ = WebviewWindowBuilder::new(app, GALLERY, WebviewUrl::App("gallery.html".into()))
-        .title("DeskDecor")
+        .title("NewYearDeskDecor")
         .inner_size(900.0, 640.0)
         .min_inner_size(520.0, 420.0)
         .center()
@@ -396,7 +396,7 @@ fn main() {
             let menu = Menu::with_items(app, &[&gallery, &quit])?;
 
             let mut tray = TrayIconBuilder::with_id("main")
-                .tooltip("DeskDecor")
+                .tooltip("NewYearDeskDecor")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| match event.id.as_ref() {
@@ -425,7 +425,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building DeskDecor")
+        .expect("error while building NewYearDeskDecor")
         .run(|_app, event| {
             // Closing the gallery keeps the app (and the decorations) running in the tray.
             if let RunEvent::ExitRequested { code: None, api, .. } = event {

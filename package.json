@@ -5,7 +5,7 @@
   "description": "Animated holiday decorations for your desktop.",
   "license": "MIT",
   "author": "Ayşegül Avcı",
-  "repository": "github:avciaysegul/deskdecor",
+  "repository": "github:avciaysegul/NewYearDeskDecor",
   "type": "module",
   "scripts": {
     "start": "tauri dev",

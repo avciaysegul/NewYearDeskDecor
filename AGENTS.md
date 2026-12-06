@@ -1,11 +1,11 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Claude, Copilot, Codex, Cursor…) and human contributors working on **DeskDecor**.
+Guidance for AI coding agents (Claude, Copilot, Codex, Cursor…) and human contributors working on **NewYearDeskDecor**.
 Read this file and [DESIGN.md](DESIGN.md) before changing anything.
 
 ## What this project is
 
-DeskDecor puts small animated decorations — a Christmas tree, a snow globe, a candle — on the Windows desktop.
+NewYearDeskDecor puts small animated New Year and Christmas decorations — a Christmas tree, a snow globe, a candle — on the Windows desktop.
 The user opens the gallery, puts a decoration on the desktop, drags it where they like and resizes it. It stays there, behind other windows, and comes back after a restart.
 
 Two parts:
@@ -27,7 +27,7 @@ Two parts:
 ## Project structure
 
 ```
-deskdecor/
+NewYearDeskDecor/
 ├── web/                          # the app's front end (Tauri serves this folder)
 │   ├── gallery.html              # the gallery window
 │   ├── decoration.html           # one decoration per desktop window: ?id=<decoration>

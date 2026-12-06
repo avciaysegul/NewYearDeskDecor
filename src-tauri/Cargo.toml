@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Animated holiday decorations for your desktop"
 authors = ["Ayşegül Avcı"]
 license = "MIT"
-repository = "https://github.com/avciaysegul/deskdecor"
+repository = "https://github.com/avciaysegul/NewYearDeskDecor"
 edition = "2021"
 rust-version = "1.77.2"
 

@@ -2,20 +2,20 @@
 
 <img src="src-tauri/icons/128x128@2x.png" width="88" height="88" alt="" />
 
-# DeskDecor
+# NewYearDeskDecor
 
-**Animated holiday decorations for your Windows desktop.**
+**New Year and Christmas decorations, alive on your Windows desktop.**
 
-Pick a decoration in the gallery and put it on your desktop. It stays there — behind your windows, on top of your wallpaper — and comes back after a restart.
+A fir tree whose lights breathe, a mantel clock that strikes midnight, snow resting on your taskbar, a kokina bouquet with a wish for the year ahead tucked inside. Pick one in the gallery and put it on your desktop: it stays there — behind your windows, on top of your wallpaper — and comes back after a restart.
 
-[![CI](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml)
+[![CI](https://github.com/avciaysegul/NewYearDeskDecor/actions/workflows/ci.yml/badge.svg)](https://github.com/avciaysegul/NewYearDeskDecor/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Türkçe](README.tr.md) · [Decorations](#decorations) · [Download](#download) · [Using it](#using-it) · [How it works](#how-it-works) · [Development](#development)
 
 </div>
 
-![Three DeskDecor decorations on a desktop](docs/showcase-en.jpg)
+![Three NewYearDeskDecor decorations on a desktop](docs/showcase-en.jpg)
 
 ## Decorations
 
@@ -45,23 +45,23 @@ Pick a decoration in the gallery and put it on your desktop. It stays there — 
 |         <img src="docs/decorations/cookie-jar.png" width="140" alt="Cookie jar" />         | **Cookie jar** · _Kurabiye kavanozu_<br>A glass mason jar filled to the shoulders with a jumble of Christmas treats: gingerbread men, iced star, tree and snowflake cookies, little candy canes and peppermint swirls, under a red gingham cloth lid tied with twine and a satin bow. It keeps still.                                                                                |
 |   <img src="docs/decorations/taskbar-snow.png" width="140" alt="Snow on the taskbar" />    | **Snow on the taskbar** · _Görev çubuğunda kar_<br>A soft bank of snow along the bottom of the screen, resting on the taskbar and as wide as the screen: drifts and mounds, blue-grey in the hollows, with glints of ice. A light snowfall settles onto it.                                                                                                                          |
 
-More are on the way. Have an idea? [Suggest a decoration](https://github.com/avciaysegul/deskdecor/issues/new?template=decoration_request.yml).
+More are on the way. Have an idea? [Suggest a decoration](https://github.com/avciaysegul/NewYearDeskDecor/issues/new?template=decoration_request.yml).
 
 ## Download
 
-DeskDecor is in its first version and there is no release yet. Until then, try the latest build:
+NewYearDeskDecor is in its first version and there is no release yet. Until then, try the latest build:
 
-1. Open the [latest successful CI run](https://github.com/avciaysegul/deskdecor/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) and download **deskdecor-windows-…** under _Artifacts_ (you need to be signed in to GitHub).
-2. Unzip it. Run `DeskDecor_…_x64-setup.exe` to install, or `deskdecor.exe` to run it without installing.
+1. Open the [latest successful CI run](https://github.com/avciaysegul/NewYearDeskDecor/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess) and download **deskdecor-windows-…** under _Artifacts_ (you need to be signed in to GitHub).
+2. Unzip it. Run `NewYearDeskDecor_…_x64-setup.exe` to install, or `deskdecor.exe` to run it without installing.
 3. Windows may say _“Windows protected your PC”_ because the app is not code-signed: choose **More info → Run anyway**.
 
-When releases start, the installer will be on the [Releases](https://github.com/avciaysegul/deskdecor/releases) page.
+When releases start, the installer will be on the [Releases](https://github.com/avciaysegul/NewYearDeskDecor/releases) page.
 
-Requires Windows 10 or 11. DeskDecor uses the Edge WebView2 runtime that comes with Windows, so the download is only a few MB.
+Requires Windows 10 or 11. NewYearDeskDecor uses the Edge WebView2 runtime that comes with Windows, so the download is only a few MB.
 
 ## Using it
 
-<img src="docs/gallery-en.png" width="560" align="right" alt="The DeskDecor gallery" />
+<img src="docs/gallery-en.png" width="560" align="right" alt="The NewYearDeskDecor gallery" />
 
 - **Add**: click **Put on desktop** under a decoration in the gallery. Click a preview to see it play. (In a browser, the button opens a preview.)
 - **Move**: drag the decoration.
@@ -69,10 +69,10 @@ Requires Windows 10 or 11. DeskDecor uses the Edge WebView2 runtime that comes w
 - **Play**: click it — each decoration answers in its own way.
 - **Remove**: right-click it → _Remove from desktop_.
 - **Click through**: the empty parts round a decoration let clicks through to your desktop icons below.
-- **Gallery**: click the DeskDecor icon in the system tray (the ^ arrow next to the clock).
+- **Gallery**: click the NewYearDeskDecor icon in the system tray (the ^ arrow next to the clock).
 - **Quit**: right-click the tray icon → _Quit_. Closing the gallery keeps your decorations on the desktop.
 
-Your decorations come back where you left them the next time DeskDecor starts. The interface is in Turkish and English.
+Your decorations come back where you left them the next time NewYearDeskDecor starts. The interface is in Turkish and English.
 
 <br clear="right" />
 
@@ -81,7 +81,7 @@ Your decorations come back where you left them the next time DeskDecor starts. T
 - **Decorations are drawn with code.** Each one is a single JavaScript file that paints on a `<canvas>` — no images or videos — so it stays sharp at any size and weighs a few kilobytes. Anything that does not move is drawn once; each frame only paints what changes.
 - **Every decoration is its own window.** The desktop app is built with [Tauri](https://tauri.app): each decoration is a small transparent, borderless window that sits behind your other windows and out of the taskbar. If one has a problem, the others keep running.
 - **Decorations don't touch each other.** Each lives in its own folder and may only register itself; a test checks this, so changing one cannot break another.
-- **Private.** DeskDecor does not connect to the internet and collects nothing. Your layout is saved in `%APPDATA%\io.github.avciaysegul.deskdecor\layout.json`.
+- **Private.** NewYearDeskDecor does not connect to the internet and collects nothing. Your layout is saved in `%APPDATA%\io.github.avciaysegul.deskdecor\layout.json`.
 
 ## Development
 
