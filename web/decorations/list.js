@@ -25,6 +25,7 @@
     'champagne-glasses',
     'mandarin-basket',
     'midnight-clock',
+    'santa-hat',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
