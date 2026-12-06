@@ -31,6 +31,7 @@
     'crystal-snowflake',
     'santa-claus',
     'cookie-jar',
+    'taskbar-snow',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
