@@ -26,6 +26,7 @@
     'mandarin-basket',
     'midnight-clock',
     'santa-hat',
+    'gold-party-hat',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
