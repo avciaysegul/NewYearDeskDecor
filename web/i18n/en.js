@@ -9,7 +9,6 @@
     langName: 'English',
     tagline: 'New Year and Christmas decorations, alive on your desktop.',
     putOnDesktop: 'Add to desktop',
-    preview: 'Preview',
     onDesktop: 'On your desktop',
     onDesktopCount: (n) => (n ? `${n} on your desktop` : 'Nothing on your desktop yet'),
     removeAll: 'Remove all',

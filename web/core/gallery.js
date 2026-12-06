@@ -41,7 +41,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'put';
-      btn.textContent = DD.app.available ? DD.t('putOnDesktop') : DD.t('preview');
+      btn.textContent = DD.t('putOnDesktop');
       btn.addEventListener('click', () => {
         if (DD.app.available) DD.app.addToDesktop(def.id).then(refreshStatus);
         else window.open(`decoration.html?id=${encodeURIComponent(def.id)}`, '_blank');

@@ -9,7 +9,6 @@
     langName: 'Türkçe',
     tagline: 'Masaüstün için canlı yılbaşı ve Noel süsleri.',
     putOnDesktop: 'Masaüstüne ekle',
-    preview: 'Önizle',
     onDesktop: 'Masaüstündekiler',
     onDesktopCount: (n) => (n ? `${n} süs masaüstünde` : 'Masaüstünde henüz süs yok'),
     removeAll: 'Hepsini kaldır',
