@@ -28,6 +28,7 @@
     'santa-hat',
     'gold-party-hat',
     'striped-party-hat',
+    'crystal-snowflake',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
