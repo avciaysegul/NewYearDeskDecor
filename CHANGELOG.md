@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Desktop app (Tauri): each decoration is a transparent window on the desktop, behind other windows. Drag to move, resize from the corner, right-click to remove.
 - System tray with the gallery and Quit; the layout is saved and restored on the next start.
-- Gallery with live previews of every decoration, in Turkish and English; a click plays a preview, **Put on desktop** adds it.
+- Gallery with live previews of every decoration, in Turkish and English; a click plays a preview, **Add to desktop** adds it. A snowy winter sky with falling snow that settles on the cases, and a Santa hat hopping on the name.
 - Clicks pass through the empty parts of a decoration to the desktop below.
 - Decorations with `placement: 'bottom'` lie along the bottom of the main screen, just above the taskbar, as wide as the screen.
 - Decorations with `placement: 'top'` span the top edge of the main screen, as wide as the screen.

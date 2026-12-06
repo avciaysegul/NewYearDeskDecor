@@ -7,15 +7,15 @@
 
   DD.i18n.tr = {
     langName: 'Türkçe',
-    tagline: 'Masaüstün için canlı yılbaşı süsleri.',
-    putOnDesktop: 'Masaüstüne koy',
+    tagline: 'Masaüstün için canlı yılbaşı ve Noel süsleri.',
+    putOnDesktop: 'Masaüstüne ekle',
     preview: 'Önizle',
     onDesktop: 'Masaüstündekiler',
     onDesktopCount: (n) => (n ? `${n} süs masaüstünde` : 'Masaüstünde henüz süs yok'),
     removeAll: 'Hepsini kaldır',
     emptyShelf: 'Vitrin şimdilik boş.',
     placeHint:
-      'Bir süse tıklayınca oynar, “Masaüstüne koy” ile eklenir. Masaüstünde sürükleyerek taşı, köşesinden büyüt, sağ tıklayıp kaldır.',
+      'Bir süse tıklayınca oynar, “Masaüstüne ekle” ile eklenir. Masaüstünde sürükleyerek taşı, köşesinden büyüt, sağ tıklayıp kaldır.',
     removeFromDesktop: 'Masaüstünden kaldır',
     openGallery: 'Galeriyi aç',
     resize: 'Boyutlandır',

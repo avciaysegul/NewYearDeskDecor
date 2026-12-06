@@ -63,7 +63,7 @@ Windows 10 veya 11 gerekir. NewYearDeskDecor, Windows'la gelen Edge WebView2'yi 
 
 <img src="docs/gallery-tr.png" width="560" align="right" alt="NewYearDeskDecor galerisi" />
 
-- **Ekle**: galeride süsün altındaki **Masaüstüne koy** butonuna tıkla. Önizlemeye tıklarsan süs oynar. (Tarayıcıda buton bir önizleme açar.)
+- **Ekle**: galeride süsün altındaki **Masaüstüne ekle** butonuna tıkla. Önizlemeye tıklarsan süs oynar. (Tarayıcıda buton bir önizleme açar.)
 - **Taşı**: süsü sürükle.
 - **Boyutlandır**: üzerine gelince beliren köşeden sürükle.
 - **Oyna**: tıkla, her süs kendince karşılık verir.

@@ -63,7 +63,7 @@ Requires Windows 10 or 11. NewYearDeskDecor uses the Edge WebView2 runtime that 
 
 <img src="docs/gallery-en.png" width="560" align="right" alt="The NewYearDeskDecor gallery" />
 
-- **Add**: click **Put on desktop** under a decoration in the gallery. Click a preview to see it play. (In a browser, the button opens a preview.)
+- **Add**: click **Add to desktop** under a decoration in the gallery. Click a preview to see it play. (In a browser, the button opens a preview.)
 - **Move**: drag the decoration.
 - **Resize**: drag the small corner that appears when you hover it.
 - **Play**: click it — each decoration answers in its own way.

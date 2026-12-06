@@ -7,15 +7,15 @@
 
   DD.i18n.en = {
     langName: 'English',
-    tagline: 'Animated holiday decorations for your desktop.',
-    putOnDesktop: 'Put on desktop',
+    tagline: 'New Year and Christmas decorations, alive on your desktop.',
+    putOnDesktop: 'Add to desktop',
     preview: 'Preview',
     onDesktop: 'On your desktop',
     onDesktopCount: (n) => (n ? `${n} on your desktop` : 'Nothing on your desktop yet'),
     removeAll: 'Remove all',
     emptyShelf: 'The shelf is empty for now.',
     placeHint:
-      'Click a decoration to play it, and “Put on desktop” to add it. On the desktop, drag to move, use the corner to resize, right-click to remove.',
+      'Click a decoration to play it, and “Add to desktop” to add it. On the desktop, drag to move, use the corner to resize, right-click to remove.',
     removeFromDesktop: 'Remove from desktop',
     openGallery: 'Open gallery',
     resize: 'Resize',

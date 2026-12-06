@@ -51,6 +51,10 @@ try {
       await page.setViewportSize({ width: 960, height: 640 });
       await page.goto(url('web', 'gallery.html'));
       await page.waitForTimeout(1500);
+      // show the snow on the cases fully settled, not just starting to build up
+      await page.evaluate(
+        "document.getAnimations().forEach((a) => a.animationName === 'settle' && a.finish())",
+      );
       await page.screenshot({ path: path('docs', `gallery-${lang}.png`) });
       console.log(`✓ docs/gallery-${lang}.png`);
       await ctx.close();

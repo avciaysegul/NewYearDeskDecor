@@ -1,17 +1,24 @@
 /*
- * Gallery — a lit shop display at night: decorations stand on walnut shelves
- * under a warm light, against a deep evergreen wall.
+ * Gallery — a snowy winter morning: decorations stand in frosted cases on a
+ * pale sky that fades from icy blue into snow-white, with flakes drifting
+ * past. The snow settles: a soft cap of it builds up on top of every case.
+ * Gold for what you act on.
+ * Everything is sized in rem from a root size that follows the window, so
+ * text, cases and decorations keep the same proportions at any width.
  */
 
 :root {
-  --wall: #0f1f1b;
-  --wall-deep: #0a1512;
-  --walnut: #3b2a22;
-  --walnut-edge: #5a4234;
-  --brass: #d8b26a;
-  --frost: #eaf0ee;
-  --muted: #a9b8b3;
-  --lamp: 255, 196, 120;
+  --sky: #d6e4f3;
+  --snow: #f7fafd;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-edge: rgba(110, 140, 180, 0.22);
+  --brass: #e2b45c;
+  --brass-ink: #8a5d12;
+  --ink: #1a2a45;
+  --muted: #5b6b86;
+  --lamp: 150, 185, 230;
+  /* the root size grows with the window: 14px on a small one, 18px on a wide screen */
+  font-size: clamp(14px, 0.45vw + 9.5px, 18px);
 }
 
 * {
@@ -29,12 +36,36 @@ body {
   flex-direction: column;
   min-height: 100vh;
   background:
-    radial-gradient(90% 60% at 50% -10%, rgba(var(--lamp), 0.16), transparent 70%),
-    linear-gradient(180deg, var(--wall) 0%, var(--wall-deep) 100%);
-  color: var(--frost);
+    radial-gradient(3px 3px at 9% 14%, #fff 45%, transparent 55%),
+    radial-gradient(2px 2px at 21% 31%, #fff 45%, transparent 55%),
+    radial-gradient(4px 4px at 37% 9%, #fff 45%, transparent 55%),
+    radial-gradient(2px 2px at 52% 22%, #fff 45%, transparent 55%),
+    radial-gradient(3px 3px at 68% 12%, #fff 45%, transparent 55%),
+    radial-gradient(2px 2px at 81% 27%, #fff 45%, transparent 55%),
+    radial-gradient(4px 4px at 93% 8%, #fff 45%, transparent 55%),
+    radial-gradient(2px 2px at 3% 41%, #fff 45%, transparent 55%),
+    radial-gradient(80% 50% at 50% -10%, rgba(160, 195, 235, 0.55), transparent 70%),
+    linear-gradient(180deg, var(--sky) 0%, var(--snow) 60%, #fff 100%);
+  color: var(--ink);
   font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.5;
+}
+
+/* Falling snow, behind everything (gallery.js draws it). */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.masthead,
+main,
+.status {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- Masthead ---------- */
@@ -43,21 +74,62 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  padding: 28px 32px 8px;
+  gap: 1.5rem;
+  padding: 2.6rem 2rem 0.5rem;
 }
 
 h1 {
   margin: 0;
   font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
-  font-size: 30px;
+  font-size: 2.1rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.1;
 }
 
+/* A Santa hat sits on the first letter of the name and hops now and then. */
+.hatted {
+  position: relative;
+  display: inline-block;
+}
+.hat {
+  position: absolute;
+  left: -0.42em;
+  bottom: 0.6em;
+  width: 1.7em;
+  height: 1.7em;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: hop 3.2s ease-in-out infinite;
+}
+@keyframes hop {
+  0%,
+  58%,
+  100% {
+    transform: translateY(0) rotate(-16deg) scale(1, 1);
+  }
+  64% {
+    transform: translateY(0.02em) rotate(-16deg) scale(1.06, 0.92);
+  }
+  74% {
+    transform: translateY(-0.2em) rotate(-10deg) scale(0.97, 1.04);
+  }
+  84% {
+    transform: translateY(0) rotate(-18deg) scale(1.04, 0.95);
+  }
+  90% {
+    transform: translateY(0) rotate(-15deg) scale(1, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hat {
+    animation: none;
+    transform: rotate(-16deg);
+  }
+}
+
 .tagline {
-  margin: 4px 0 0;
+  margin: 0.3rem 0 0;
   color: var(--muted);
 }
 
@@ -65,96 +137,135 @@ h1 {
   display: flex;
   padding: 3px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(110, 140, 180, 0.12);
 }
 .lang button {
-  padding: 4px 10px;
+  padding: 0.25rem 0.65rem;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 13px;
+  font-size: 0.85rem;
   cursor: pointer;
 }
 .lang button[aria-pressed='true'] {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--frost);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(30, 50, 90, 0.15);
 }
 
-/* ---------- Shelves ---------- */
+/* ---------- Cases ---------- */
 
 main {
   flex: 1;
-  padding: 20px 32px 8px;
+  padding: 1.5rem 2rem 1rem;
 }
 
 .shelves {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 40px 28px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.4rem;
+  align-items: stretch;
 }
 
 .item {
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--card-edge);
+  position: relative;
+  border-radius: 1.1rem;
+  background: var(--card);
+  box-shadow: 0 6px 18px rgba(40, 70, 120, 0.08);
 }
 
-/* The display case: a warm pool of light where the decoration stands. */
+/*
+ * Snow settled on the top of a case: a lumpy white ridge that slowly builds
+ * up after the gallery opens. Three shapes, so neighbouring caps differ.
+ */
+.item::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -0.8rem;
+  left: -0.15rem;
+  right: -0.15rem;
+  height: 1.55rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.6' stop-color='%23fbfdff'/%3E%3Cstop offset='1' stop-color='%23e3ecf7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M1 21C1 15 6 12 13 12C17 6 29 3 40 8C48 3 62 1 73 7C81 4 92 5 99 9C109 3 125 1 135 8C145 5 158 3 167 9C177 6 191 8 196 13C200 16 199 20 197 21C193 23 187 22 183 22C179 24 175 24 171 22L121 22C117 24 113 24 109 22L61 22C57 24 53 24 49 22L21 22C14 23 5 23 1 21Z'/%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 1.5px 1.5px rgba(70, 100, 150, 0.25));
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: settle 24s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+.item:nth-child(3n + 2)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.6' stop-color='%23fbfdff'/%3E%3Cstop offset='1' stop-color='%23e3ecf7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M1 21C1 16 5 11 12 10C20 4 34 4 44 9C52 6 60 6 66 9C76 2 96 1 108 8C116 5 126 5 132 8C142 3 160 3 170 9C180 7 192 9 196 14C200 17 199 20 197 21C190 23 184 22 178 22C174 24 170 24 166 22L94 22C90 24 86 24 82 22L32 22C26 23 6 23 1 21Z'/%3E%3C/svg%3E");
+  animation-duration: 30s;
+}
+.item:nth-child(3n)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.6' stop-color='%23fbfdff'/%3E%3Cstop offset='1' stop-color='%23e3ecf7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M1 21C1 16 4 13 9 12C15 8 23 7 29 10C37 4 51 3 61 9C71 5 81 5 88 9C98 4 112 3 122 9C130 6 140 6 147 10C156 4 172 4 181 10C189 9 196 12 198 16C199 19 198 21 196 22C190 23 182 22 176 22L140 22C136 24 132 24 128 22L48 22C44 24 40 24 36 22L14 22C8 23 3 23 1 21Z'/%3E%3C/svg%3E");
+  animation-duration: 27s;
+}
+@keyframes settle {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.6;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item::before {
+    animation: none;
+  }
+}
+
+/* A warm pool of light where the decoration stands; the same height in every case. */
 .display {
   position: relative;
-  /* Same height for every case, so the shelves line up; decorations stand on the shelf, centred. */
   width: 100%;
-  height: 280px;
-  background: radial-gradient(60% 55% at 50% 72%, rgba(var(--lamp), 0.16), transparent 75%);
-}
-
-.display {
+  height: 17rem;
+  border-radius: 1.1rem 1.1rem 0 0;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 45% at 50% 80%, rgba(var(--lamp), 0.28), transparent 75%),
+    linear-gradient(180deg, #eaf1f9, #f8fbfe);
   cursor: pointer;
 }
 
-/* The walnut shelf under each decoration. */
-.display::after {
-  content: '';
-  position: absolute;
-  left: -14px;
-  right: -14px;
-  bottom: -14px;
-  height: 14px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--walnut-edge) 0 2px, var(--walnut) 2px 70%, #231811 100%);
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
-}
-
 .label {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 12px;
-  align-items: center;
-  margin-top: 26px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1.1rem 1.1rem;
+  border-top: 1px solid var(--card-edge);
 }
 .label h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: 1.05rem;
   font-weight: 600;
+  line-height: 1.3;
 }
+/* Room for three lines in every case, so the buttons line up along a row. */
 .label p {
-  grid-column: 1;
-  margin: 0;
+  min-height: calc(3 * 1.45em);
+  margin: 0 0 0.75rem;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.85rem;
+  line-height: 1.45;
 }
 .put {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  padding: 8px 14px;
+  margin-top: auto;
+  padding: 0.55rem 1rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0.6rem;
   background: var(--brass);
   color: #1d150c;
   font: inherit;
-  font-size: 13px;
+  font-size: 0.85rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -174,10 +285,10 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 20px;
-  padding: 14px 32px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.9rem 2rem 1.1rem;
+  border-top: 1px solid var(--card-edge);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.85rem;
 }
 .status p {
   margin: 0;
@@ -192,7 +303,7 @@ main {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--brass);
+  color: var(--brass-ink);
   font: inherit;
   cursor: pointer;
   text-decoration: underline;
@@ -200,7 +311,7 @@ main {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--brass);
+  outline: 2px solid var(--brass-ink);
   outline-offset: 2px;
 }
 
