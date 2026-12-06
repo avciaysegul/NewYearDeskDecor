@@ -5,6 +5,11 @@
 //! the gallery window is where decorations are put on the desktop. Positions
 //! and sizes are saved to `layout.json` in the app's config folder and
 //! restored on the next start.
+//!
+//! Clicks pass through the empty parts of a decoration to the desktop below:
+//! the app tells a decoration where the cursor is over it, the decoration
+//! checks whether that spot is painted, and asks for its window to let
+//! clicks through (`set_click_through`) where it is not.
 
 // No console window in release builds on Windows.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -14,7 +19,8 @@ use std::{
     fs,
     path::PathBuf,
     sync::Mutex,
-    time::{SystemTime, UNIX_EPOCH},
+    thread,
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 use tauri::{
     menu::{Menu, MenuItem},
@@ -27,6 +33,17 @@ const DECORATION_PREFIX: &str = "decoration-";
 const GALLERY: &str = "gallery";
 /// Placement of decorations that span the top edge of a screen (a garland).
 const TOP: &str = "top";
+/// Event that tells a decoration where the cursor is over it.
+const CURSOR_EVENT: &str = "deskdecor://cursor";
+/// How often the cursor is checked, for click-through.
+const CURSOR_POLL: Duration = Duration::from_millis(50);
+
+/// The cursor over a decoration, in its window's logical pixels.
+#[derive(Clone, Serialize)]
+struct CursorAt {
+    x: f64,
+    y: f64,
+}
 
 /// One decoration on the desktop. Sizes and positions are logical pixels.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -262,6 +279,52 @@ fn open_gallery(app: AppHandle) {
  * App
  * ------------------------------------------------------------------- */
 
+/// Lets clicks pass through a decoration's window (`true`), or catches them again.
+/// Only decoration windows can be made click-through.
+#[tauri::command]
+fn set_click_through(window: tauri::WebviewWindow, through: bool) -> Result<(), String> {
+    if !window.label().starts_with(DECORATION_PREFIX) {
+        return Ok(());
+    }
+    window.set_ignore_cursor_events(through).map_err(|e| e.to_string())
+}
+
+/// Watches the cursor and, while it is over a decoration, tells that
+/// decoration where it is, so it can let clicks through its empty parts.
+/// A window that lets clicks through gets no mouse events of its own, so
+/// this is how it knows when to catch them again.
+fn watch_cursor(app: AppHandle) {
+    thread::spawn(move || {
+        let mut last: Option<(String, i64, i64)> = None;
+        loop {
+            thread::sleep(CURSOR_POLL);
+            let Ok(cursor) = app.cursor_position() else { continue };
+            let hit = app.webview_windows().into_iter().find_map(|(label, window)| {
+                if !label.starts_with(DECORATION_PREFIX) {
+                    return None;
+                }
+                let pos = window.inner_position().ok()?;
+                let size = window.inner_size().ok()?;
+                let scale = window.scale_factor().ok()?;
+                let x = cursor.x - pos.x as f64;
+                let y = cursor.y - pos.y as f64;
+                let inside = x >= 0.0 && y >= 0.0 && x < size.width as f64 && y < size.height as f64;
+                inside.then(|| (label, x / scale, y / scale))
+            });
+            match hit {
+                Some((label, x, y)) => {
+                    let key = (label.clone(), x.round() as i64, y.round() as i64);
+                    if last.as_ref() != Some(&key) {
+                        let _ = app.emit_to(label.as_str(), CURSOR_EVENT, CursorAt { x, y });
+                        last = Some(key);
+                    }
+                }
+                None => last = None,
+            }
+        }
+    });
+}
+
 fn main() {
     tauri::Builder::default()
         // A second launch just opens the gallery of the running app.
@@ -271,7 +334,8 @@ fn main() {
             remove_decoration,
             remove_all_decorations,
             list_decorations,
-            open_gallery
+            open_gallery,
+            set_click_through
         ])
         // Remember where decorations are moved and how big they are.
         .on_window_event(|window, event| {
@@ -313,6 +377,7 @@ fn main() {
             }
             let restore = layout.decorations.clone();
             app.manage(AppState { layout: Mutex::new(layout) });
+            watch_cursor(handle.clone());
 
             // Put back what was on the desktop last time; skip anything invalid.
             for d in restore.iter().filter(|d| is_valid_kind(&d.kind) && d.label.starts_with(DECORATION_PREFIX)) {

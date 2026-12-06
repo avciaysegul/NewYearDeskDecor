@@ -45,6 +45,13 @@
     remove: (label) => DD.app.invoke('remove_decoration', { label }),
     removeAll: () => DD.app.invoke('remove_all_decorations'),
     openGallery: () => DD.app.invoke('open_gallery'),
+    /** Lets clicks pass through this decoration's window to the desktop (true), or catches them again. */
+    setClickThrough: (through) => DD.app.invoke('set_click_through', { through }),
+    /** Calls back with { x, y } (CSS px) while the cursor is over this decoration's window. */
+    onCursor(callback) {
+      if (!DD.app.available) return;
+      tauri().event.listen('deskdecor://cursor', (e) => callback(e.payload));
+    },
 
     /** Label of this window (each desktop decoration is its own window). */
     get label() {

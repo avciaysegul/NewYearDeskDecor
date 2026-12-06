@@ -252,6 +252,17 @@
       });
     };
 
+    /** Whether anything is painted at (x, y), in the element's CSS pixels: for clicking through empty parts. */
+    instance.opaqueAt = (x, y) => {
+      const px = Math.floor(x * env.DPR);
+      const py = Math.floor(y * env.DPR);
+      if (px < 0 || py < 0 || px >= base.width || py >= base.height) return false;
+      for (const ctx of [env.ctx.base, env.ctx.live]) {
+        if (ctx.getImageData(px, py, 1, 1).data[3] > 24) return true;
+      }
+      return false;
+    };
+
     instance.destroy = () => {
       mounts.delete(instance);
       ro.disconnect();

@@ -66,6 +66,7 @@ Windows 10 veya 11 gerekir. DeskDecor, Windows'la gelen Edge WebView2'yi kulland
 - **Boyutlandır**: üzerine gelince beliren köşeden sürükle.
 - **Oyna**: tıkla, her süs kendince karşılık verir.
 - **Kaldır**: sağ tık → _Masaüstünden kaldır_.
+- **Tıklama geçirir**: süsün etrafındaki boş yerler tıklamayı alttaki masaüstü simgelerine geçirir.
 - **Galeri**: sistem tepsisindeki DeskDecor simgesine tıkla (saatin yanındaki ^ okunun altında).
 - **Kapat**: tepsi simgesine sağ tık → _Çıkış_. Galeriyi kapatmak süsleri masaüstünden kaldırmaz.
 

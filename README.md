@@ -66,6 +66,7 @@ Requires Windows 10 or 11. DeskDecor uses the Edge WebView2 runtime that comes w
 - **Resize**: drag the small corner that appears when you hover it.
 - **Play**: click it — each decoration answers in its own way.
 - **Remove**: right-click it → _Remove from desktop_.
+- **Click through**: the empty parts round a decoration let clicks through to your desktop icons below.
 - **Gallery**: click the DeskDecor icon in the system tray (the ^ arrow next to the clock).
 - **Quit**: right-click the tray icon → _Quit_. Closing the gallery keeps your decorations on the desktop.
 

@@ -3,6 +3,7 @@
  *
  * Mouse: drag to move · click to interact · corner grip to resize · right-click for the menu.
  * A top-edge decoration (placement: 'top') stays where the app put it: no dragging, no resizing.
+ * Clicks pass through the empty parts of a decoration to the desktop below.
  */
 (function () {
   'use strict';
@@ -49,6 +50,17 @@
     stage.addEventListener('pointerup', (e) => {
       if (down && !down.dragging) instance.pointer(e);
       down = null;
+    });
+
+    // Click-through: the app tells us where the cursor is; let clicks through where nothing is painted.
+    // The resize grip and the menu always catch clicks, and so does anything while a drag is going on.
+    let through = false;
+    DD.app.onCursor(({ x, y }) => {
+      const onGrip = !grip.hidden && x > window.innerWidth - 22 && y > window.innerHeight - 22;
+      const solid = !menu.hidden || down !== null || onGrip || instance.opaqueAt(x, y);
+      if (solid === !through) return;
+      through = !solid;
+      DD.app.setClickThrough(through);
     });
 
     // Resize from the corner, keeping the decoration's proportions.
