@@ -2,7 +2,7 @@
  * A single decoration window: decoration.html?id=<decoration id>
  *
  * Mouse: drag to move · click to interact · corner grip to resize · right-click for the menu.
- * A top-edge decoration (placement: 'top') stays where the app put it: no dragging, no resizing.
+ * An edge decoration (placement: 'top' or 'bottom') stays where the app put it: no dragging, no resizing.
  * Clicks pass through the empty parts of a decoration to the desktop below.
  */
 (function () {
@@ -30,7 +30,7 @@
     if (!def) throw new Error(`[DeskDecor] Unknown decoration "${id}"`);
     document.title = `${DD.text(def.name)} · DeskDecor`;
     const instance = DD.mount(stage, id);
-    const fixed = def.placement === 'top';
+    const fixed = def.placement === 'top' || def.placement === 'bottom';
     grip.hidden = fixed;
 
     // Drag to move, click to interact.

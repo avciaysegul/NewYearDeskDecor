@@ -36,6 +36,7 @@ A shared palette keeps the collection together. Each decoration uses a few of th
 - The object stands on the bottom of its box (it rests on the desk), centred horizontally.
 - Transparent pixels let clicks through to the desktop (a pixel counts as painted above alpha 24), so leave the space round the object empty; a faint glow is fine.
 - Exception: a decoration with `placement: 'top'` (a garland) hangs from the top edge of the screen. Its window is as wide as the screen and `size.height` tall; it draws across the whole width and keeps the gallery preview readable by fitting a few repeats into a small box.
+- Likewise, a decoration with `placement: 'bottom'` (snow) lies along the bottom of the screen, just above the taskbar: as wide as the screen and `size.height` tall.
 
 ## Motion
 

@@ -33,8 +33,8 @@
     if (!def.size || !(def.size.width > 0) || !(def.size.height > 0)) {
       throw new Error(`[DeskDecor] "${id}" needs size.width and size.height`);
     }
-    if (def.placement !== undefined && def.placement !== 'top') {
-      throw new Error(`[DeskDecor] "${id}": placement must be 'top' or left out`);
+    if (![undefined, 'top', 'bottom'].includes(def.placement)) {
+      throw new Error(`[DeskDecor] "${id}": placement must be 'top', 'bottom' or left out`);
     }
     if (typeof def.draw !== 'function') throw new Error(`[DeskDecor] "${id}" needs a draw(env) function`);
     if (DD.decorations.some((d) => d.id === id)) throw new Error(`[DeskDecor] "${id}" is registered twice`);

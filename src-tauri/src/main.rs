@@ -33,6 +33,8 @@ const DECORATION_PREFIX: &str = "decoration-";
 const GALLERY: &str = "gallery";
 /// Placement of decorations that span the top edge of a screen (a garland).
 const TOP: &str = "top";
+/// Placement of decorations that lie along the bottom of a screen, just above the taskbar (snow).
+const BOTTOM: &str = "bottom";
 /// Event that tells a decoration where the cursor is over it.
 const CURSOR_EVENT: &str = "deskdecor://cursor";
 /// How often the cursor is checked, for click-through.
@@ -54,7 +56,8 @@ struct Decoration {
     y: f64,
     width: f64,
     height: f64,
-    /// `Some("top")`: spans the top edge of its screen, as wide as the screen; not moved or resized.
+    /// `Some("top")`: spans the top edge of its screen; `Some("bottom")`: lies along its bottom,
+    /// just above the taskbar. Either way as wide as the screen, and not moved or resized.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     placement: Option<String>,
 }
@@ -122,27 +125,30 @@ fn is_valid_kind(kind: &str) -> bool {
     !kind.is_empty() && kind.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
-/// Top edge of the screen that contains `at` (logical px), or of the main
-/// screen: `(x, y, width)` in logical px.
-fn screen_top_edge(app: &AppHandle, at: Option<(f64, f64)>) -> Option<(f64, f64, f64)> {
-    let logical = |m: &tauri::window::Monitor| {
+/// Where an edge decoration goes on the screen that contains `at` (logical
+/// px), or on the main screen: `(x, y, width)` in logical px. `top` hangs
+/// from the top edge of the screen; `bottom` sits on the bottom of the
+/// screen's work area, just above the taskbar, `height` tall.
+fn screen_edge(app: &AppHandle, at: Option<(f64, f64)>, placement: &str, height: f64) -> Option<(f64, f64, f64)> {
+    let monitors = app.available_monitors().unwrap_or_default();
+    let contains = |m: &tauri::window::Monitor, (x, y): (f64, f64)| {
         let scale = m.scale_factor();
         let p = m.position().to_logical::<f64>(scale);
         let s = m.size().to_logical::<f64>(scale);
-        (p.x, p.y, s.width, s.height)
+        x >= p.x && x < p.x + s.width && y >= p.y && y < p.y + s.height
     };
-    let monitors = app.available_monitors().unwrap_or_default();
-    let hit = at.and_then(|(x, y)| {
-        monitors
-            .iter()
-            .map(logical)
-            .find(|&(mx, my, w, h)| x >= mx && x < mx + w && y >= my && y < my + h)
-    });
-    let (x, y, width, _) = match hit {
-        Some(screen) => screen,
-        None => logical(&app.primary_monitor().ok()??),
-    };
-    Some((x, y, width))
+    let primary = app.primary_monitor().ok().flatten();
+    let monitor = at.and_then(|at| monitors.iter().find(|m| contains(m, at))).or(primary.as_ref())?;
+    let scale = monitor.scale_factor();
+    if placement == BOTTOM {
+        let work = monitor.work_area();
+        let p = work.position.to_logical::<f64>(scale);
+        let s = work.size.to_logical::<f64>(scale);
+        return Some((p.x, p.y + s.height - height, s.width));
+    }
+    let p = monitor.position().to_logical::<f64>(scale);
+    let s = monitor.size().to_logical::<f64>(scale);
+    Some((p.x, p.y, s.width))
 }
 
 fn open_decoration_window(app: &AppHandle, d: &Decoration) -> tauri::Result<()> {
@@ -198,7 +204,7 @@ fn add_decoration(
     }
     let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
     let label = format!("{DECORATION_PREFIX}{stamp}");
-    let placement = placement.filter(|p| p == TOP);
+    let placement = placement.filter(|p| p == TOP || p == BOTTOM);
     let mut width = width.clamp(48.0, 8000.0);
     let height = height.clamp(48.0, 2000.0);
     let dropped_at = x.zip(y);
@@ -224,9 +230,9 @@ fn add_decoration(
         }
     };
 
-    // A top-edge decoration goes to the top of the screen it was dropped on, full width.
-    if placement.is_some() {
-        if let Some((edge_x, edge_y, edge_width)) = screen_top_edge(&app, dropped_at) {
+    // An edge decoration goes to the top or bottom of the screen it was dropped on, full width.
+    if let Some(edge) = placement.as_deref() {
+        if let Some((edge_x, edge_y, edge_width)) = screen_edge(&app, dropped_at, edge, height) {
             (x, y, width) = (edge_x, edge_y, edge_width);
         }
     }
@@ -369,9 +375,10 @@ fn main() {
         .setup(|app| {
             let handle = app.handle().clone();
             let mut layout = load_layout(&handle);
-            // Top-edge decorations follow their screen, in case its resolution changed.
-            for d in layout.decorations.iter_mut().filter(|d| d.placement.is_some()) {
-                if let Some((x, y, width)) = screen_top_edge(&handle, Some((d.x + 1.0, d.y + 1.0))) {
+            // Edge decorations follow their screen, in case its resolution or taskbar changed.
+            for d in layout.decorations.iter_mut() {
+                let Some(edge) = d.placement.clone() else { continue };
+                if let Some((x, y, width)) = screen_edge(&handle, Some((d.x + 1.0, d.y + 1.0)), &edge, d.height) {
                     (d.x, d.y, d.width) = (x, y, width);
                 }
             }

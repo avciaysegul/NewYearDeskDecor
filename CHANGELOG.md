@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - System tray with the gallery and Quit; the layout is saved and restored on the next start.
 - Gallery with live previews of every decoration, in Turkish and English; a click plays a preview, **Put on desktop** adds it.
 - Clicks pass through the empty parts of a decoration to the desktop below.
+- Decorations with `placement: 'bottom'` lie along the bottom of the main screen, just above the taskbar, as wide as the screen.
 - Decorations with `placement: 'top'` span the top edge of the main screen, as wide as the screen.
 - Decoration runtime, template and `new-decoration` tool; tests, screenshots, CI and release workflow that builds the Windows installer.
 

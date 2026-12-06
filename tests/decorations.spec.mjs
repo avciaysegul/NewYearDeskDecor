@@ -78,7 +78,10 @@ describe('project', () => {
     for (const d of DD.decorations) {
       assert.ok(d.name.tr && d.name.en, `${d.id}: names`);
       assert.ok(d.description?.tr && d.description?.en, `${d.id}: description`);
-      assert.ok([undefined, 'top'].includes(d.placement), `${d.id}: placement is 'top' or left out`);
+      assert.ok(
+        [undefined, 'top', 'bottom'].includes(d.placement),
+        `${d.id}: placement is 'top', 'bottom' or left out`,
+      );
     }
   });
 
