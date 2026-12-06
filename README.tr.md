@@ -15,7 +15,7 @@ Işıkları yavaşça yanıp sönen bir çam ağacı, gece yarısı çalan bir �
 
 </div>
 
-![Masaüstünde üç NewYearDeskDecor süsü](docs/showcase-tr.jpg)
+![Yılbaşı masaüstü: üstte çam girland, görev çubuğunda kar; karın üstünde Noel Baba, kokina, saat, şampanya, kurabiye kavanozu ve ağaç](docs/showcase-tr.jpg)
 
 ## Süsler
 

@@ -15,7 +15,7 @@ A fir tree whose lights breathe, a mantel clock that strikes midnight, snow rest
 
 </div>
 
-![Three NewYearDeskDecor decorations on a desktop](docs/showcase-en.jpg)
+![A New Year desktop: a garland along the top, snow on the taskbar, and Santa, kokina, a clock, champagne, a cookie jar and a tree standing in the snow](docs/showcase-en.jpg)
 
 ## Decorations
 

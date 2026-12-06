@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
-  The README hero: decorations on a made-up desktop. Rendered by `npm run screenshots`.
-  Each decoration runs in its own transparent frame, like on a real desktop.
+  The README hero: a New Year desktop with a full set of decorations. Rendered by `npm run screenshots`.
+  Each decoration runs in its own transparent frame, like on a real desktop: the garland along the top
+  edge, snow resting on the taskbar, and a row of decorations standing in the snow.
 -->
 <html>
   <head>
@@ -14,26 +15,68 @@
         height: 900px;
         overflow: hidden;
       }
+      /* A pale winter wallpaper: icy blue fading to snow, with soft hills and a few flakes. */
       body {
         position: relative;
         background:
-          radial-gradient(60% 50% at 78% 18%, rgba(255, 196, 140, 0.35), transparent 70%),
-          radial-gradient(90% 70% at 20% 0%, #3c4f86 0%, transparent 70%),
-          linear-gradient(180deg, #24305a 0%, #1a2244 45%, #2a2040 100%);
+          radial-gradient(3px 3px at 14% 30%, #fff 45%, transparent 55%),
+          radial-gradient(2px 2px at 27% 44%, #fff 45%, transparent 55%),
+          radial-gradient(4px 4px at 46% 26%, #fff 45%, transparent 55%),
+          radial-gradient(2px 2px at 61% 40%, #fff 45%, transparent 55%),
+          radial-gradient(3px 3px at 74% 24%, #fff 45%, transparent 55%),
+          radial-gradient(2px 2px at 88% 36%, #fff 45%, transparent 55%),
+          radial-gradient(70% 34% at 18% 100%, rgba(255, 255, 255, 0.95), transparent 70%),
+          radial-gradient(65% 30% at 82% 100%, rgba(255, 255, 255, 0.9), transparent 70%),
+          radial-gradient(60% 45% at 70% 8%, rgba(255, 240, 220, 0.55), transparent 70%),
+          linear-gradient(180deg, #bcd3ec 0%, #d9e6f3 50%, #eef4fa 100%);
       }
       .icons {
         position: absolute;
-        left: 22px;
-        top: 22px;
+        left: 26px;
+        top: 160px;
         display: grid;
-        gap: 26px;
+        gap: 30px;
       }
       .icons i {
         display: block;
         width: 46px;
         height: 46px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.16);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 2px 6px rgba(40, 70, 120, 0.12);
+      }
+      /* A light Windows 11 taskbar. */
+      .taskbar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(232, 238, 246, 0.92);
+      }
+      .taskbar i {
+        display: block;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: #9db3cf;
+      }
+      .taskbar i:first-child {
+        background: #3d7be0;
+      }
+      .taskbar b {
+        position: absolute;
+        right: 18px;
+        font:
+          600 12px 'Segoe UI',
+          system-ui,
+          sans-serif;
+        color: #2a3a55;
       }
       iframe {
         position: absolute;
@@ -43,16 +86,27 @@
     </style>
   </head>
   <body>
-    <div class="icons"><i></i><i></i><i></i><i></i><i></i></div>
-    <iframe id="tree" style="right: 110px; bottom: 40px; width: 364px; height: 532px"></iframe>
-    <iframe id="globe" style="right: 520px; bottom: 50px; width: 252px; height: 306px"></iframe>
-    <iframe id="countdown" style="right: 830px; bottom: 56px; width: 345px; height: 230px"></iframe>
+    <div class="icons"><i></i><i></i><i></i><i></i></div>
+    <div class="taskbar"><i></i><i></i><i></i><i></i><i></i><i></i><b>23:59</b></div>
+    <iframe id="garland" style="left: 0; top: 0; width: 1600px; height: 150px"></iframe>
+    <iframe id="snow" style="left: 0; bottom: 48px; width: 1600px; height: 180px"></iframe>
+    <iframe id="santa" style="left: 110px; bottom: 66px; width: 230px; height: 290px"></iframe>
+    <iframe id="kokina" style="left: 360px; bottom: 70px; width: 210px; height: 302px"></iframe>
+    <iframe id="clock" style="left: 595px; bottom: 74px; width: 220px; height: 308px"></iframe>
+    <iframe id="champagne" style="left: 835px; bottom: 70px; width: 220px; height: 280px"></iframe>
+    <iframe id="jar" style="left: 1070px; bottom: 68px; width: 190px; height: 270px"></iframe>
+    <iframe id="tree" style="right: 40px; bottom: 62px; width: 320px; height: 468px"></iframe>
     <script>
       // The language comes from the browser (screenshots.mjs sets the locale).
       for (const [id, deco] of [
+        ['garland', 'pine-garland'],
+        ['snow', 'taskbar-snow'],
+        ['santa', 'santa-claus'],
+        ['kokina', 'kokina'],
+        ['clock', 'midnight-clock'],
+        ['champagne', 'champagne-glasses'],
+        ['jar', 'cookie-jar'],
         ['tree', 'christmas-tree'],
-        ['globe', 'snow-globe'],
-        ['countdown', 'new-year-countdown'],
       ]) {
         document.getElementById(id).src = `../web/decoration.html?id=${deco}&transparent=1`;
       }
