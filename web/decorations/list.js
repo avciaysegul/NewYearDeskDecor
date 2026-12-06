@@ -27,6 +27,7 @@
     'midnight-clock',
     'santa-hat',
     'gold-party-hat',
+    'striped-party-hat',
     // decorations:end
   ];
 })(typeof window !== 'undefined' ? window : globalThis);
